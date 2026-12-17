@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, DateTime, Numeric, String, Text, func
+from sqlalchemy import CheckConstraint, DateTime, Numeric, SmallInteger, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from memento.db import Base
@@ -74,3 +74,21 @@ class Milestone(Base):
     label: Mapped[str] = mapped_column(String(120))
     date: Mapped[date]
     note: Mapped[str | None] = mapped_column(Text)
+
+
+class JournalEntry(Base):
+    """One entry per week of life, keyed by the global week index."""
+
+    __tablename__ = "journal_entry"
+    __table_args__ = (
+        CheckConstraint("week_index >= 0", name="journal_week_positive"),
+        CheckConstraint("mood is null or mood between 1 and 5", name="journal_mood_range"),
+        CheckConstraint("note <> '' or mood is not null", name="journal_not_empty"),
+    )
+
+    week_index: Mapped[int] = mapped_column(primary_key=True, autoincrement=False)
+    note: Mapped[str] = mapped_column(Text, default="")
+    mood: Mapped[int | None] = mapped_column(SmallInteger)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )

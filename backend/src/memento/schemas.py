@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
@@ -72,6 +72,8 @@ class GridOut(BaseModel):
     year_starts: list[date]
     periods: list[PeriodOut]
     milestones: list[MilestoneOut]
+    journal: list[JournalMark]
+    reminder: Reminder
 
 
 class CounterIn(BaseModel):
@@ -136,3 +138,37 @@ class MilestoneOut(MilestoneIn):
     # Negative once the milestone is behind.
     weeks_until: int
     days_until: int
+
+
+class JournalIn(BaseModel):
+    note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=10_000)] = ""
+    mood: int | None = Field(default=None, ge=1, le=5)
+
+    @model_validator(mode="after")
+    def _not_empty(self) -> Self:
+        if not self.note and self.mood is None:
+            raise ValueError("an entry needs a note or a mood")
+        return self
+
+
+class JournalOut(BaseModel):
+    week_index: int
+    note: str
+    mood: int | None
+    start: date
+    # Last day of the week, inclusive.
+    end: date
+    updated_at: datetime
+
+
+class JournalMark(BaseModel):
+    """A written week, as the grid shows it."""
+
+    index: int
+    mood: int | None
+
+
+class Reminder(BaseModel):
+    current_week_done: bool
+    # Consecutive written weeks up to the current one.
+    streak: int
