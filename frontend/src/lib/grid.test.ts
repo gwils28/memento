@@ -17,7 +17,8 @@ const grid: Grid = {
 	periods: [],
 	milestones: [],
 	journal: [],
-	reminder: { current_week_done: false, streak: 0 }
+	reminder: { current_week_done: false, streak: 0 },
+	goals: []
 };
 
 describe('cellState', () => {

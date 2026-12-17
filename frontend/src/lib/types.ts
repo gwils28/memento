@@ -44,6 +44,7 @@ export interface Grid {
 	milestones: Milestone[];
 	journal: { index: number; mood: number | null }[];
 	reminder: { current_week_done: boolean; streak: number };
+	goals: Goal[];
 }
 
 export interface CounterInput {
@@ -114,4 +115,22 @@ export interface JournalEntry extends JournalInput {
 	/** Last day of the week, inclusive. */
 	end: string;
 	updated_at: string;
+}
+
+export type GoalStatus = 'open' | 'done' | 'dropped';
+
+export interface GoalInput {
+	title: string;
+	note: string | null;
+	target_date: string;
+	status: GoalStatus;
+}
+
+export interface Goal extends GoalInput {
+	id: number;
+	index: number;
+	weeks_left: number;
+	days_left: number;
+	closed_on: string | null;
+	overdue: boolean;
 }

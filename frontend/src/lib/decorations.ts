@@ -1,4 +1,4 @@
-import type { Grid, Milestone, Period, PeriodColor } from './types';
+import type { Goal, Grid, Milestone, Period, PeriodColor } from './types';
 
 /** What a cell of the grid shows on top of its lived / remaining state. */
 export interface Decoration {
@@ -44,6 +44,10 @@ export function buildDecorations(grid: Grid): Map<number, Decoration> {
 	for (const entry of grid.journal) {
 		if (entry.index <= last) at(entry.index).journal = true;
 	}
+	for (const goal of grid.goals) {
+		// Only goals still to reach are drawn.
+		if (goal.status === 'open' && goal.index <= last) at(goal.index).goal = true;
+	}
 	return cells;
 }
 
@@ -53,4 +57,8 @@ export function periodsInWeek(grid: Grid, index: number): Period[] {
 
 export function milestonesInWeek(grid: Grid, index: number): Milestone[] {
 	return grid.milestones.filter((milestone) => milestone.index === index);
+}
+
+export function goalsInWeek(grid: Grid, index: number): Goal[] {
+	return grid.goals.filter((goal) => goal.index === index);
 }

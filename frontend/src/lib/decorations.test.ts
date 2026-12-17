@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDecorations, milestonesInWeek, periodsInWeek } from './decorations';
-import type { Grid, Milestone, Period } from './types';
+import { buildDecorations, goalsInWeek, milestonesInWeek, periodsInWeek } from './decorations';
+import type { Goal, Grid, Milestone, Period } from './types';
 
 const period = (id: number, color: Period['color'], start: number, end: number): Period => ({
 	id,
@@ -23,6 +23,19 @@ const milestone = (id: number, index: number): Milestone => ({
 	days_until: 0
 });
 
+const goal = (id: number, index: number, status: Goal['status']): Goal => ({
+	id,
+	title: `g${id}`,
+	note: null,
+	target_date: '2000-01-01',
+	status,
+	index,
+	weeks_left: 0,
+	days_left: 0,
+	closed_on: null,
+	overdue: false
+});
+
 const grid: Grid = {
 	today: '2026-12-17',
 	birth_date: '1990-05-15',
@@ -41,7 +54,8 @@ const grid: Grid = {
 		{ index: 30, mood: 4 },
 		{ index: 59, mood: null }
 	],
-	reminder: { current_week_done: false, streak: 1 }
+	reminder: { current_week_done: false, streak: 1 },
+	goals: [goal(1, 70, 'open'), goal(2, 71, 'done'), goal(3, 72, 'dropped')]
 };
 
 describe('buildDecorations', () => {
@@ -67,6 +81,13 @@ describe('buildDecorations', () => {
 	it('marks milestones, also inside a period', () => {
 		expect(cells.get(11)).toEqual({ color: 'var(--period-amber)', milestone: true });
 		expect(cells.get(30)).toEqual({ milestone: true, journal: true });
+	});
+
+	it('marks open goals only', () => {
+		expect(cells.get(70)).toEqual({ goal: true });
+		expect(cells.has(71)).toBe(false);
+		expect(cells.has(72)).toBe(false);
+		expect(goalsInWeek(grid, 71).map((g) => g.id)).toEqual([2]);
 	});
 
 	it('marks written weeks', () => {

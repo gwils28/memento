@@ -21,6 +21,7 @@
 	const links: { href: string; label: Key }[] = [
 		{ href: '/', label: 'nav.grid' },
 		{ href: '/journal', label: 'nav.journal' },
+		{ href: '/goals', label: 'nav.goals' },
 		{ href: '/timeline', label: 'nav.timeline' },
 		{ href: '/stats', label: 'nav.stats' },
 		{ href: '/settings', label: 'nav.settings' }

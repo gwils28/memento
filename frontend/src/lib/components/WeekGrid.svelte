@@ -92,6 +92,9 @@
 	{#if grid.journal.length > 0}
 		<li><span class="cell lived journal"></span>{t('grid.legend.journal')}</li>
 	{/if}
+	{#if grid.goals.some((goal) => goal.status === 'open')}
+		<li><span class="cell remaining goal"></span>{t('grid.legend.goal')}</li>
+	{/if}
 	{#if grid.milestones.length > 0}
 		<li><span class="cell lived milestone"></span>{t('grid.legend.milestone')}</li>
 	{/if}
@@ -165,7 +168,8 @@
 		z-index: 1;
 	}
 	.cell.goal {
-		box-shadow: 0 0 0 1.5px var(--amber-fill);
+		box-shadow: inset 0 0 0 2px var(--amber-fill);
+		transform: rotate(45deg) scale(0.85);
 	}
 	.cell.selected,
 	.cell:hover {
