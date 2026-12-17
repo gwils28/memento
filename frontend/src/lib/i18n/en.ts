@@ -172,5 +172,16 @@ export const en: Record<keyof typeof fr, string> = {
 	'goals.stat.done': 'done',
 	'goals.stat.dropped': 'dropped',
 	'goals.stat.rate': 'of closed goals were achieved',
-	'grid.legend.goal': 'goal'
+	'grid.legend.goal': 'goal',
+
+	'nav.poster': 'Poster',
+	'quote.source': '{work}, {ref}. Translated by {translator}, {year}.',
+	'quote.link': 'Read the passage on Wikisource',
+	'poster.title': 'Poster',
+	'poster.lead':
+		'Your grid, to print and hang. Periods keep their colours; the journal, milestones and goals are left out.',
+	'poster.format': 'Format',
+	'poster.download': 'Download the SVG',
+	'poster.print': 'Print or save as PDF',
+	'poster.hint': 'In the print dialog, choose {format} paper, no margins, at 100% scale.'
 };
