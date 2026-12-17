@@ -1,0 +1,35 @@
+# Local, single-user deployment: `make setup` then `make up`.
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: memento
+      POSTGRES_PASSWORD: ${MEMENTO_DB_PASSWORD:?run make setup}
+      POSTGRES_DB: memento
+    volumes:
+      - memento-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U memento -d memento"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # Not published: only the app container reaches the database.
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      MEMENTO_DATABASE_URL: postgresql+psycopg://memento:${MEMENTO_DB_PASSWORD}@db:5432/memento
+      MEMENTO_PASSWORD_HASH: ${MEMENTO_PASSWORD_HASH:?run make setup}
+      MEMENTO_SECRET_KEY: ${MEMENTO_SECRET_KEY:?run make setup}
+      MEMENTO_TZ: ${MEMENTO_TZ:-Europe/Paris}
+    ports:
+      # Loopback only by default. Set MEMENTO_BIND=0.0.0.0 to open it to the home network.
+      - "${MEMENTO_BIND:-127.0.0.1}:${MEMENTO_PORT:-8090}:8000"
+
+volumes:
+  memento-db:
