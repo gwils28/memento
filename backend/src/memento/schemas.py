@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, Field, StringConstraints, model_validator
+from pydantic import BaseModel, Field, StringConstraints, field_validator, model_validator
 
 from memento.weeks import MAX_AGE
 
@@ -16,6 +16,17 @@ PeriodColor = Literal["moss", "leaf", "amber", "ochre", "brick", "clay", "stone"
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 
 
+class Body(BaseModel):
+    """Base of request bodies: PostgreSQL text cannot hold a NUL character."""
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _no_nul(cls, value: object) -> object:
+        if isinstance(value, str) and "\x00" in value:
+            raise ValueError("text must not contain a NUL character")
+        return value
+
+
 class LoginIn(BaseModel):
     password: str = Field(min_length=1, max_length=1024)
 
@@ -24,7 +35,7 @@ class AuthOut(BaseModel):
     authenticated: bool
 
 
-class ProfileIn(BaseModel):
+class ProfileIn(Body):
     birth_date: date
     sex: Sex | None = None
     deadline_mode: DeadlineMode
@@ -77,9 +88,10 @@ class GridOut(BaseModel):
     goals: list[GoalOut]
 
 
-class CounterIn(BaseModel):
+class CounterIn(Body):
     label: Label
-    per_year: float = Field(gt=0, le=10_000)
+    # Stored with two decimals: a smaller value would round to zero.
+    per_year: float = Field(ge=0.01, le=10_000)
     end_date: date | None = None
 
 
@@ -105,7 +117,7 @@ class StatsOut(BaseModel):
     next_milestones: list[MilestoneOut]
 
 
-class PeriodIn(BaseModel):
+class PeriodIn(Body):
     label: Label
     color: PeriodColor
     start_date: date
@@ -127,7 +139,7 @@ class PeriodOut(PeriodIn):
     ongoing: bool
 
 
-class MilestoneIn(BaseModel):
+class MilestoneIn(Body):
     label: Label
     date: date
     note: str | None = Field(default=None, max_length=2000)
@@ -141,7 +153,7 @@ class MilestoneOut(MilestoneIn):
     days_until: int
 
 
-class JournalIn(BaseModel):
+class JournalIn(Body):
     note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=10_000)] = ""
     mood: int | None = Field(default=None, ge=1, le=5)
 
@@ -178,7 +190,7 @@ class Reminder(BaseModel):
 GoalStatus = Literal["open", "done", "dropped"]
 
 
-class GoalIn(BaseModel):
+class GoalIn(Body):
     title: Label
     note: str | None = Field(default=None, max_length=2000)
     target_date: date

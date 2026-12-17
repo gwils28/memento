@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { en } from './en';
 import { fr } from './fr';
 
+const EM_DASH = String.fromCharCode(0x2014);
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 
 describe('dictionaries', () => {
@@ -18,7 +19,7 @@ describe('dictionaries', () => {
 	it('have no empty text and no em dash', () => {
 		for (const text of [...Object.values(fr), ...Object.values(en)]) {
 			expect(text.trim()).not.toBe('');
-			expect(text).not.toContain('\u2014');
+			expect(text).not.toContain(EM_DASH);
 		}
 	});
 });

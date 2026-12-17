@@ -4,7 +4,17 @@ import pytest
 
 from memento.quotes import load_quotes, quote_of_the_day
 
+EM_DASH = chr(0x2014)
+
 DAY = date(2026, 12, 17)
+# Public domain in France means the translator died more than 70 years ago. These four
+# all died in the nineteenth century.
+PUBLIC_DOMAIN_TRANSLATORS = {
+    "George Long",
+    "Jean-Marie Guyau",
+    "Joseph Baillard",
+    "Jules Barthélemy-Saint-Hilaire",
+}
 
 
 def test_every_quote_has_a_complete_reference():
@@ -18,16 +28,10 @@ def test_every_quote_has_a_complete_reference():
             if version is None:
                 continue
             assert 20 < len(version["text"]) <= 320, quote["id"]
-            assert "\u2014" not in version["text"]
+            assert EM_DASH not in version["text"]
             assert version["url"].startswith(f"https://{lang}.wikisource.org/")
-            # Public domain in France: translation published before 1930.
-            assert version["year"] < 1930
+            assert version["translator"] in PUBLIC_DOMAIN_TRANSLATORS, quote["id"]
             assert version["work"] and version["ref"] and version["translator"]
-
-
-def test_no_translation_still_under_copyright_in_france_is_shipped():
-    translators = {q[lang]["translator"] for q in load_quotes() for lang in ("fr", "en") if q[lang]}
-    assert "Richard M. Gummere" not in translators
 
 
 @pytest.mark.parametrize("lang", ["fr", "en"])

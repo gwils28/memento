@@ -16,6 +16,10 @@
 	let mood = $state<number | null>(null);
 	let status = $state<'idle' | 'saved' | 'error'>('idle');
 	let detail = $state('');
+	let busy = $state(false);
+	// True once the user has typed or picked a mood: a late answer from the server must
+	// not replace it.
+	let dirty = $state(false);
 	// The week whose content is in the form; a change of week reloads it.
 	let loaded = $state<number | null>(null);
 
@@ -25,36 +29,70 @@
 		note = '';
 		mood = null;
 		status = 'idle';
+		dirty = false;
 		loaded = week;
 		if (!hasEntry) return;
-		api.journalEntry(week).then((entry) => {
-			if (entry && loaded === week) {
-				note = entry.note;
-				mood = entry.mood;
-			}
-		});
+		api
+			.journalEntry(week)
+			.then((entry) => {
+				if (entry && loaded === week && !dirty) {
+					note = entry.note;
+					mood = entry.mood;
+				}
+			})
+			.catch((cause) => {
+				if (loaded === week) fail(cause);
+			});
 	});
 
 	const empty = $derived(note.trim() === '' && mood === null);
 
+	function fail(cause: unknown) {
+		status = 'error';
+		detail = cause instanceof Error ? cause.message : String(cause);
+	}
+
+	function touch() {
+		dirty = true;
+		status = 'idle';
+	}
+
 	async function save(event: SubmitEvent) {
 		event.preventDefault();
+		const week = index;
+		busy = true;
 		try {
-			await api.saveJournal(index, { note, mood });
-			status = 'saved';
+			await api.saveJournal(week, { note, mood });
+			// The selection may have moved on while the request was in flight.
+			if (week === index) {
+				status = 'saved';
+				dirty = false;
+			}
 			onchange();
 		} catch (cause) {
-			status = 'error';
-			detail = cause instanceof Error ? cause.message : String(cause);
+			if (week === index) fail(cause);
+		} finally {
+			busy = false;
 		}
 	}
 
 	async function remove() {
-		await api.deleteJournal(index);
-		note = '';
-		mood = null;
-		status = 'idle';
-		onchange();
+		const week = index;
+		busy = true;
+		try {
+			await api.deleteJournal(week);
+			if (week === index) {
+				note = '';
+				mood = null;
+				status = 'idle';
+				dirty = false;
+			}
+			onchange();
+		} catch (cause) {
+			if (week === index) fail(cause);
+		} finally {
+			busy = false;
+		}
 	}
 </script>
 
@@ -66,7 +104,7 @@
 			rows="5"
 			maxlength="10000"
 			placeholder={t('journal.placeholder')}
-			oninput={() => (status = 'idle')}
+			oninput={touch}
 		></textarea>
 	</label>
 	<div class="mood" role="radiogroup" aria-label={t('journal.mood')}>
@@ -80,15 +118,15 @@
 				class:on={mood !== null && value <= mood}
 				onclick={() => {
 					mood = mood === value ? null : value;
-					status = 'idle';
+					touch();
 				}}
 			></button>
 		{/each}
 	</div>
 	<div class="actions">
-		<button class="button small" disabled={empty}>{t('common.save')}</button>
+		<button class="button small" disabled={empty || busy}>{t('common.save')}</button>
 		{#if hasEntry}
-			<button type="button" class="button danger small" onclick={remove}>
+			<button type="button" class="button danger small" onclick={remove} disabled={busy}>
 				{t('common.delete')}
 			</button>
 		{/if}

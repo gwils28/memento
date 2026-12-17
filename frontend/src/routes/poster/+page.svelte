@@ -15,7 +15,10 @@
 		api
 			.poster(wanted.format, wanted.lang)
 			.then((text) => {
-				if (wanted.format === format && wanted.lang === i18n.locale) svg = text;
+				if (wanted.format === format && wanted.lang === i18n.locale) {
+					svg = text;
+					error = '';
+				}
 			})
 			.catch((cause) => (error = t('common.error', { detail: String(cause) })));
 	});

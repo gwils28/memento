@@ -39,6 +39,7 @@
 		event.preventDefault();
 		if (perYear === null) return;
 		const body = { label: label.trim(), per_year: perYear, end_date: endDate || null };
+		error = '';
 		try {
 			if (editing === null) await api.createCounter(body);
 			else await api.updateCounter(editing, body);
@@ -50,8 +51,13 @@
 	}
 
 	async function remove(counter: Counter) {
-		await api.deleteCounter(counter.id);
-		if (editing === counter.id) reset();
+		error = '';
+		try {
+			await api.deleteCounter(counter.id);
+			if (editing === counter.id) reset();
+		} catch (cause) {
+			error = t('common.error', { detail: String(cause) });
+		}
 		await load();
 	}
 </script>
@@ -173,7 +179,7 @@
 		</label>
 		<label class="field">
 			<span>{t('counters.perYear')}</span>
-			<input type="number" bind:value={perYear} min="0.1" step="0.1" required />
+			<input type="number" bind:value={perYear} min="0.01" step="0.01" required />
 		</label>
 		<label class="field">
 			<span>{t('counters.endDate')}</span>

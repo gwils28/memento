@@ -106,3 +106,11 @@ Déviations par rapport à `SPEC.md` et choix faits en cours de route, par tranc
 - **Polices de l'affiche** : le SVG téléchargé référence Archivo et IBM Plex Mono sans
   les embarquer ; ouvert hors de l'application, il utilise les polices de repli si
   elles ne sont pas installées. L'impression depuis l'application utilise les bonnes.
+- **Seconde relecture en contexte neuf** (tranches 2 à 6) : aucun écart sur les calculs
+  de dates ni sur le contrôle d'accès. Corrigé : quatre erreurs 500 sur des entrées
+  limites (fréquence de compteur inférieure à 0,01, caractère NUL dans un texte,
+  identifiant hors plage entière, enregistrements simultanés d'une même semaine de
+  journal, désormais en une seule instruction), semaines vécues incohérentes avec les
+  jours vécus après l'échéance, éditeur de journal qui pouvait écraser une saisie en
+  cours, erreurs de suppression silencieuses, message de verrou de la date de naissance
+  qui oubliait les objectifs.

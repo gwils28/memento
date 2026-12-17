@@ -144,7 +144,7 @@ export const en: Record<keyof typeof fr, string> = {
 	'reminder.streak': '{n} weeks written in a row',
 	'grid.legend.journal': 'written',
 	'settings.error.birthBeforeEntries':
-		'The birth date cannot be later than an existing period or milestone.',
+		'The birth date cannot be later than an existing period, milestone or goal.',
 
 	'nav.goals': 'Goals',
 	'goals.title': 'Goals',

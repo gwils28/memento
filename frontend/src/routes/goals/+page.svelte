@@ -69,6 +69,7 @@
 	}
 
 	async function setStatus(goal: Goal, status: GoalStatus) {
+		error = '';
 		try {
 			await api.saveGoal(
 				{ title: goal.title, target_date: goal.target_date, note: goal.note, status },
@@ -81,8 +82,13 @@
 	}
 
 	async function remove(goal: Goal) {
-		await api.deleteGoal(goal.id);
-		if (editing?.id === goal.id) reset();
+		error = '';
+		try {
+			await api.deleteGoal(goal.id);
+			if (editing?.id === goal.id) reset();
+		} catch (cause) {
+			fail(cause);
+		}
 		await load();
 	}
 

@@ -6,7 +6,7 @@ from datetime import date, datetime
 from typing import Annotated
 from zoneinfo import ZoneInfo
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Path, status
 from sqlalchemy.orm import Session
 
 from memento.config import Settings, get_settings
@@ -26,6 +26,8 @@ def get_profile(session: Annotated[Session, Depends(get_session)]) -> Profile:
     return profile
 
 
+# Identifiers and week indexes fit a PostgreSQL integer.
+ItemId = Annotated[int, Path(ge=0, le=2**31 - 1)]
 SessionDep = Annotated[Session, Depends(get_session)]
 TodayDep = Annotated[date, Depends(get_today)]
 ProfileDep = Annotated[Profile, Depends(get_profile)]

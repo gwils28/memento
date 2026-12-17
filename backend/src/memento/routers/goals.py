@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from memento import weeks
-from memento.deps import ProfileDep, SessionDep, TodayDep
+from memento.deps import ItemId, ProfileDep, SessionDep, TodayDep
 from memento.models import Goal, Profile
 from memento.routers.timeline import check_on_grid
 from memento.schemas import GoalIn, GoalOut
@@ -74,7 +74,7 @@ def create_goal(body: GoalIn, profile: ProfileDep, session: SessionDep, today: T
 
 @router.put("/{goal_id}")
 def update_goal(
-    goal_id: int, body: GoalIn, profile: ProfileDep, session: SessionDep, today: TodayDep
+    goal_id: ItemId, body: GoalIn, profile: ProfileDep, session: SessionDep, today: TodayDep
 ) -> GoalOut:
     check_on_grid(body.target_date, profile)
     goal = _get(session, goal_id)
@@ -84,7 +84,7 @@ def update_goal(
 
 
 @router.delete("/{goal_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_goal(goal_id: int, session: SessionDep) -> Response:
+def delete_goal(goal_id: ItemId, session: SessionDep) -> Response:
     session.delete(_get(session, goal_id))
     session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)

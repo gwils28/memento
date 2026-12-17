@@ -69,8 +69,13 @@
 	}
 
 	async function removePeriod(period: Period) {
-		await api.deletePeriod(period.id);
-		if (periodId === period.id) resetPeriod();
+		error = '';
+		try {
+			await api.deletePeriod(period.id);
+			if (periodId === period.id) resetPeriod();
+		} catch (cause) {
+			fail(cause);
+		}
 		await load();
 	}
 
@@ -104,8 +109,13 @@
 	}
 
 	async function removeMilestone(milestone: Milestone) {
-		await api.deleteMilestone(milestone.id);
-		if (milestoneId === milestone.id) resetMilestone();
+		error = '';
+		try {
+			await api.deleteMilestone(milestone.id);
+			if (milestoneId === milestone.id) resetMilestone();
+		} catch (cause) {
+			fail(cause);
+		}
 		await load();
 	}
 

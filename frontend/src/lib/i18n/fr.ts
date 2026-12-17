@@ -145,7 +145,7 @@ export const fr = {
 	'reminder.streak': '{n} semaines renseignées d’affilée',
 	'grid.legend.journal': 'renseignée',
 	'settings.error.birthBeforeEntries':
-		'La date de naissance ne peut pas être postérieure à une période ou un jalon existant.',
+		'La date de naissance ne peut pas être postérieure à une période, un jalon ou un objectif existant.',
 
 	'nav.goals': 'Objectifs',
 	'goals.title': 'Objectifs',
