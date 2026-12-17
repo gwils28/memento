@@ -24,6 +24,7 @@
 		{ href: '/goals', label: 'nav.goals' },
 		{ href: '/timeline', label: 'nav.timeline' },
 		{ href: '/stats', label: 'nav.stats' },
+		{ href: '/poster', label: 'nav.poster' },
 		{ href: '/settings', label: 'nav.settings' }
 	];
 

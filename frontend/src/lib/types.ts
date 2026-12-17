@@ -134,3 +134,13 @@ export interface Goal extends GoalInput {
 	closed_on: string | null;
 	overdue: boolean;
 }
+
+export interface Quote {
+	text: string;
+	author: string;
+	work: string;
+	ref: string;
+	translator: string;
+	year: number;
+	url: string;
+}

@@ -13,7 +13,8 @@
 	} from '#lib/decorations.ts';
 	import { percentLived, weekInfo } from '#lib/grid.ts';
 	import { formatDate, formatNumber, ordinal, t } from '#lib/i18n/index.svelte.ts';
-	import type { Grid } from '#lib/types.ts';
+	import { i18n } from '#lib/i18n/index.svelte.ts';
+	import type { Grid, Quote } from '#lib/types.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -21,6 +22,18 @@
 	let grid = $state<Grid | null>(null);
 	let error = $state('');
 	let selected = $state<number | null>(null);
+
+	let quote = $state<Quote | null>(null);
+	// The quote follows the interface language.
+	$effect(() => {
+		const lang = i18n.locale;
+		api
+			.quote(lang)
+			.then((result) => {
+				if (lang === i18n.locale) quote = result;
+			})
+			.catch(() => (quote = null));
+	});
 
 	const current = $derived(grid ? weekInfo(grid.current_index, grid) : null);
 	const decorations = $derived(grid ? buildDecorations(grid) : new Map());
@@ -157,9 +170,45 @@
 			{/if}
 		</WeekPanel>
 	</div>
+	{#if quote}
+		<figure class="quote">
+			<blockquote>{quote.text}</blockquote>
+			<figcaption>
+				<strong>{quote.author}</strong>
+				<span class="mono">
+					{t('quote.source', {
+						work: quote.work,
+						ref: quote.ref,
+						translator: quote.translator,
+						year: quote.year
+					})}
+					<a href={quote.url} target="_blank" rel="noreferrer">{t('quote.link')}</a>
+				</span>
+			</figcaption>
+		</figure>
+	{/if}
 {/if}
 
 <style>
+	.quote {
+		margin: 3rem 0 0;
+		padding-left: 1.25rem;
+		border-left: 4px solid var(--amber-fill);
+		max-width: 46rem;
+	}
+	.quote blockquote {
+		margin: 0 0 0.6rem;
+		font-size: 1.2rem;
+		line-height: 1.5;
+	}
+	.quote figcaption {
+		display: grid;
+		gap: 0.15rem;
+	}
+	.quote .mono {
+		font-size: 0.75rem;
+		color: var(--muted);
+	}
 	.reminder {
 		display: flex;
 		flex-wrap: wrap;

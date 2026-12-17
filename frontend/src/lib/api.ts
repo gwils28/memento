@@ -12,6 +12,7 @@ import type {
 	PeriodInput,
 	Profile,
 	ProfileInput,
+	Quote,
 	Sex,
 	Stats,
 	Suggestion
@@ -99,5 +100,13 @@ export const api = {
 	goals: () => request<Goal[]>('GET', '/goals'),
 	saveGoal: (body: GoalInput, id: number | null) =>
 		id === null ? request<Goal>('POST', '/goals', body) : request<Goal>('PUT', `/goals/${id}`, body),
-	deleteGoal: (id: number) => request<void>('DELETE', `/goals/${id}`)
+	deleteGoal: (id: number) => request<void>('DELETE', `/goals/${id}`),
+	quote: (lang: string) => request<Quote>('GET', `/quote?lang=${lang}`),
+	posterUrl: (format: string, lang: string, download = false) =>
+		`/api/poster.svg?format=${format}&lang=${lang}${download ? '&download=true' : ''}`,
+	poster: async (format: string, lang: string) => {
+		const response = await fetch(api.posterUrl(format, lang), { credentials: 'same-origin' });
+		if (!response.ok) throw new ApiError(response.status, response.statusText);
+		return response.text();
+	}
 };

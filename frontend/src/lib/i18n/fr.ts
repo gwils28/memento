@@ -173,5 +173,17 @@ export const fr = {
 	'goals.stat.done': 'tenus',
 	'goals.stat.dropped': 'abandonnés',
 	'goals.stat.rate': 'des objectifs clos ont été tenus',
-	'grid.legend.goal': 'objectif'
+	'grid.legend.goal': 'objectif',
+
+	'nav.poster': 'Affiche',
+	'quote.source': '{work}, {ref}. Traduction {translator}, {year}.',
+	'quote.link': 'Lire le passage sur Wikisource',
+	'poster.title': 'Affiche',
+	'poster.lead':
+		'Ta grille à imprimer et à accrocher. Les périodes y gardent leurs couleurs ; le journal, les jalons et les objectifs n’y figurent pas.',
+	'poster.format': 'Format',
+	'poster.download': 'Télécharger le SVG',
+	'poster.print': 'Imprimer ou enregistrer en PDF',
+	'poster.hint':
+		'Dans la boîte d’impression, choisis le format {format}, sans marges, à l’échelle 100 %.'
 };
