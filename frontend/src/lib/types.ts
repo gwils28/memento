@@ -42,6 +42,8 @@ export interface Grid {
 	year_starts: string[];
 	periods: Period[];
 	milestones: Milestone[];
+	journal: { index: number; mood: number | null }[];
+	reminder: { current_week_done: boolean; streak: number };
 }
 
 export interface CounterInput {
@@ -99,4 +101,17 @@ export interface Milestone extends MilestoneInput {
 	index: number;
 	weeks_until: number;
 	days_until: number;
+}
+
+export interface JournalInput {
+	note: string;
+	mood: number | null;
+}
+
+export interface JournalEntry extends JournalInput {
+	week_index: number;
+	start: string;
+	/** Last day of the week, inclusive. */
+	end: string;
+	updated_at: string;
 }

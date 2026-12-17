@@ -41,6 +41,9 @@ export function buildDecorations(grid: Grid): Map<number, Decoration> {
 	for (const milestone of grid.milestones) {
 		if (milestone.index <= last) at(milestone.index).milestone = true;
 	}
+	for (const entry of grid.journal) {
+		if (entry.index <= last) at(entry.index).journal = true;
+	}
 	return cells;
 }
 

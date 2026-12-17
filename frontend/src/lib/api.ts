@@ -2,6 +2,8 @@ import type {
 	Counter,
 	CounterInput,
 	Grid,
+	JournalEntry,
+	JournalInput,
 	Milestone,
 	MilestoneInput,
 	Period,
@@ -86,5 +88,10 @@ export const api = {
 		id === null
 			? request<Milestone>('POST', '/milestones', body)
 			: request<Milestone>('PUT', `/milestones/${id}`, body),
-	deleteMilestone: (id: number) => request<void>('DELETE', `/milestones/${id}`)
+	deleteMilestone: (id: number) => request<void>('DELETE', `/milestones/${id}`),
+	journal: () => request<JournalEntry[]>('GET', '/journal'),
+	journalEntry: (index: number) => orNull(request<JournalEntry>('GET', `/journal/${index}`)),
+	saveJournal: (index: number, body: JournalInput) =>
+		request<JournalEntry>('PUT', `/journal/${index}`, body),
+	deleteJournal: (index: number) => request<void>('DELETE', `/journal/${index}`)
 };
