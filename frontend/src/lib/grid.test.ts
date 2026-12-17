@@ -13,7 +13,9 @@ const grid: Grid = {
 	lived_weeks: 60,
 	remaining_weeks: 44,
 	bonus_weeks: 0,
-	year_starts: ['1990-05-15', '1991-05-15', '1992-05-15', '1993-05-15']
+	year_starts: ['1990-05-15', '1991-05-15', '1992-05-15', '1993-05-15'],
+	periods: [],
+	milestones: []
 };
 
 describe('cellState', () => {

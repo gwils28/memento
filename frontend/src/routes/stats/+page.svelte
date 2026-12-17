@@ -114,6 +114,24 @@
 	</div>
 	<p class="note mono">{t('stats.summers.note')}</p>
 
+	{#if stats.next_milestones.length > 0}
+		<h2>{t('milestones.next')}</h2>
+		<ul class="items">
+			{#each stats.next_milestones as milestone (milestone.id)}
+				<li class="card">
+					<div class="count">
+						<span class="value">{formatNumber(milestone.weeks_until)}</span>
+						<span class="caption">{t('stats.weeks')}</span>
+					</div>
+					<div class="what">
+						<h3>{milestone.label}</h3>
+						<p class="mono">{formatDate(milestone.date)}</p>
+					</div>
+				</li>
+			{/each}
+		</ul>
+	{/if}
+
 	<h2>{t('counters.title')}</h2>
 	<p class="muted">{t('counters.lead')}</p>
 	{#if stats.counters.length === 0}

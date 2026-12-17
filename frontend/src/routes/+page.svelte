@@ -2,6 +2,12 @@
 	import { api } from '#lib/api.ts';
 	import WeekGrid from '#lib/components/WeekGrid.svelte';
 	import WeekPanel from '#lib/components/WeekPanel.svelte';
+	import {
+		buildDecorations,
+		milestonesInWeek,
+		periodColor,
+		periodsInWeek
+	} from '#lib/decorations.ts';
 	import { percentLived, weekInfo } from '#lib/grid.ts';
 	import { formatDate, formatNumber, ordinal, t } from '#lib/i18n/index.svelte.ts';
 	import type { Grid } from '#lib/types.ts';
@@ -14,6 +20,11 @@
 	let selected = $state<number | null>(null);
 
 	const current = $derived(grid ? weekInfo(grid.current_index, grid) : null);
+	const decorations = $derived(grid ? buildDecorations(grid) : new Map());
+	const weekPeriods = $derived(grid && selected !== null ? periodsInWeek(grid, selected) : []);
+	const weekMilestones = $derived(
+		grid && selected !== null ? milestonesInWeek(grid, selected) : []
+	);
 
 	async function load() {
 		try {
@@ -70,13 +81,65 @@
 
 	<div class="layout">
 		<div class="grid-wrap">
-			<WeekGrid {grid} bind:selected />
+			<WeekGrid {grid} {decorations} bind:selected />
 		</div>
-		<WeekPanel {grid} index={selected} />
+		<WeekPanel {grid} index={selected}>
+			{#if weekMilestones.length > 0}
+				<ul class="week-items">
+					{#each weekMilestones as milestone (milestone.id)}
+						<li>
+							<span class="dot"></span>
+							<span>
+								<strong>{milestone.label}</strong>
+								<span class="mono when">{formatDate(milestone.date, 'short')}</span>
+								{#if milestone.note}<br />{milestone.note}{/if}
+							</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+			{#if weekPeriods.length > 0}
+				<ul class="week-items">
+					{#each weekPeriods as period (period.id)}
+						<li>
+							<span class="swatch" style:background={periodColor(period.color)}></span>
+							{period.label}
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</WeekPanel>
 	</div>
 {/if}
 
 <style>
+	.week-items {
+		list-style: none;
+		padding: 0;
+		margin: 0.75rem 0 0;
+		display: grid;
+		gap: 0.4rem;
+	}
+	.week-items li {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+	.week-items .swatch {
+		align-self: center;
+	}
+	.week-items .dot {
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background: var(--text);
+		flex: none;
+	}
+	.week-items .when {
+		font-size: 0.75rem;
+		color: var(--muted);
+		margin-left: 0.25rem;
+	}
 	.deadline {
 		font-size: 0.85rem;
 		color: var(--muted);

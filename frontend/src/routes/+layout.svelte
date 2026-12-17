@@ -20,6 +20,7 @@
 
 	const links: { href: string; label: Key }[] = [
 		{ href: '/', label: 'nav.grid' },
+		{ href: '/timeline', label: 'nav.timeline' },
 		{ href: '/stats', label: 'nav.stats' },
 		{ href: '/settings', label: 'nav.settings' }
 	];

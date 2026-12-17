@@ -1,15 +1,8 @@
 <script lang="ts">
+	import type { Decoration } from '#lib/decorations.ts';
 	import { cellState } from '#lib/grid.ts';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import type { Grid } from '#lib/types.ts';
-
-	export interface Decoration {
-		/** CSS colour of the life period covering the week. */
-		color?: string;
-		milestone?: boolean;
-		journal?: boolean;
-		goal?: boolean;
-	}
 
 	interface Props {
 		grid: Grid;
@@ -95,6 +88,9 @@
 	<li><span class="cell remaining"></span>{t('grid.legend.remaining')}</li>
 	{#if grid.bonus_weeks > 0}
 		<li><span class="cell bonus"></span>{t('grid.legend.bonus')}</li>
+	{/if}
+	{#if grid.milestones.length > 0}
+		<li><span class="cell lived milestone"></span>{t('grid.legend.milestone')}</li>
 	{/if}
 </ul>
 

@@ -2,6 +2,10 @@ import type {
 	Counter,
 	CounterInput,
 	Grid,
+	Milestone,
+	MilestoneInput,
+	Period,
+	PeriodInput,
 	Profile,
 	ProfileInput,
 	Sex,
@@ -70,5 +74,17 @@ export const api = {
 	createCounter: (body: CounterInput) => request<Counter>('POST', '/counters', body),
 	updateCounter: (id: number, body: CounterInput) =>
 		request<Counter>('PUT', `/counters/${id}`, body),
-	deleteCounter: (id: number) => request<void>('DELETE', `/counters/${id}`)
+	deleteCounter: (id: number) => request<void>('DELETE', `/counters/${id}`),
+	periods: () => request<Period[]>('GET', '/periods'),
+	savePeriod: (body: PeriodInput, id: number | null) =>
+		id === null
+			? request<Period>('POST', '/periods', body)
+			: request<Period>('PUT', `/periods/${id}`, body),
+	deletePeriod: (id: number) => request<void>('DELETE', `/periods/${id}`),
+	milestones: () => request<Milestone[]>('GET', '/milestones'),
+	saveMilestone: (body: MilestoneInput, id: number | null) =>
+		id === null
+			? request<Milestone>('POST', '/milestones', body)
+			: request<Milestone>('PUT', `/milestones/${id}`, body),
+	deleteMilestone: (id: number) => request<void>('DELETE', `/milestones/${id}`)
 };
