@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+
 from memento.auth import MAX_FAILURES, LoginThrottle
 
 from .conftest import PASSWORD
@@ -33,12 +35,36 @@ def test_login_is_throttled_after_repeated_failures(anonymous):
     assert anonymous.post("/api/auth/login", json={"password": PASSWORD}).status_code == 429
 
 
-def test_throttle_forgets_old_failures():
+def test_throttle_forgets_old_attempts():
     throttle = LoginThrottle(max_failures=2, window=60)
-    throttle.record_failure(now=0)
-    throttle.record_failure(now=1)
-    assert throttle.blocked(now=30)
-    assert not throttle.blocked(now=62)
+    assert throttle.try_acquire(now=0)
+    assert throttle.try_acquire(now=1)
+    assert not throttle.try_acquire(now=30)
+    assert throttle.try_acquire(now=62)
+
+
+def test_throttle_holds_against_a_parallel_burst(anonymous):
+    with ThreadPoolExecutor(max_workers=20) as pool:
+        codes = list(
+            pool.map(
+                lambda _: anonymous.post("/api/auth/login", json={"password": "nope"}).status_code,
+                range(20),
+            )
+        )
+    assert codes.count(401) == MAX_FAILURES
+    assert codes.count(429) == 20 - MAX_FAILURES
+
+
+def test_api_documentation_is_not_served(anonymous):
+    assert anonymous.get("/api/docs").status_code == 404
+    assert anonymous.get("/api/openapi.json").status_code == 404
+
+
+def test_insee_deadline_is_capped_for_very_old_birth_dates(client):
+    body = {"birth_date": "1897-06-01", "deadline_mode": "insee"}
+    response = client.put("/api/profile", json=body)
+    assert response.status_code == 200
+    assert response.json()["deadline_date"] == "2027-06-01"  # the 130th birthday
 
 
 def test_profile_is_missing_until_set(client):
@@ -97,9 +123,9 @@ def test_grid_counts_weeks_for_the_fixed_day(client, profile):
     assert grid["today"] == "2026-12-17"
     assert grid["weeks_per_year"] == 52
     assert grid["current_index"] == 36 * 52 + 30
-    assert grid["deadline_index"] == 85 * 52
+    assert grid["deadline_index"] == 85 * 52 - 1
     assert grid["lived_weeks"] == 1902
-    assert grid["remaining_weeks"] == 2518
+    assert grid["remaining_weeks"] == 2517
     assert grid["bonus_weeks"] == 0
-    assert grid["rows"] == 86
+    assert grid["rows"] == 85
     assert grid["year_starts"][36] == "2026-05-15"

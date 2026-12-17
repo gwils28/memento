@@ -15,7 +15,8 @@ from memento.routers import auth, profile
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
-    app = FastAPI(title="Memento", docs_url="/api/docs", openapi_url="/api/openapi.json")
+    # No interactive documentation: it would be the only page readable without a session.
+    app = FastAPI(title="Memento", docs_url=None, redoc_url=None, openapi_url=None)
     app.dependency_overrides[get_settings] = lambda: settings
     app.add_middleware(
         SessionMiddleware,
@@ -31,7 +32,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(auth.router)
-    app.include_router(profile.router, dependencies=[Depends(require_auth)])
+    for module in (profile,):
+        app.include_router(module.router, dependencies=[Depends(require_auth)])
 
     if settings.static_dir is not None:
         _serve_frontend(app, settings.static_dir.resolve())
@@ -45,8 +47,11 @@ def _serve_frontend(app: FastAPI, static_dir: Path) -> None:
     def frontend(path: str) -> FileResponse:
         if path == "api" or path.startswith("api/"):
             raise HTTPException(status.HTTP_404_NOT_FOUND)
-        candidate = (static_dir / path).resolve()
-        if candidate.is_file() and candidate.is_relative_to(static_dir):
-            return FileResponse(candidate)
+        try:
+            candidate = (static_dir / path).resolve()
+            if candidate.is_file() and candidate.is_relative_to(static_dir):
+                return FileResponse(candidate)
+        except (OSError, ValueError):
+            pass  # null byte or over-long name: not a file, fall through to the app
         # Single-page application: unknown paths are client-side routes.
         return FileResponse(index, headers={"Cache-Control": "no-cache"})

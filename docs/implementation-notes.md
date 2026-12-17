@@ -15,12 +15,26 @@ Déviations par rapport à `SPEC.md` et choix faits en cours de route, par tranc
   démographique 2022 (année 2022, provisoire).
 - **Fichier Insee** : classeur au format OOXML « strict », illisible par openpyxl. Le
   script de construction le lit avec la bibliothèque standard.
-- **Décompte** : la semaine en cours n'est ni vécue ni restante. Vécues = semaines
-  complètes avant elle ; restantes = de la suivante à celle de l'échéance, incluse.
+- **Décompte** : l'échéance est exclusive (une échéance le jour des 85 ans donne
+  85 lignes exactement, la dernière semaine est celle de la veille). La semaine en
+  cours n'est ni vécue, ni restante, ni « en plus ». Vécues = semaines avant elle,
+  jusqu'à la dernière de la grille ; en plus = semaines écoulées au-delà.
 - **Âge maximal** : 130 ans, pour la date de naissance comme pour l'échéance.
-- **Limitation des connexions** : 5 échecs en 5 minutes, compteur global et en mémoire
-  (un seul utilisateur, donc pas de compteur par adresse ; remis à zéro au redémarrage).
+- **Limitation des connexions** : 5 tentatives ratées en 5 minutes, compteur global et
+  en mémoire (un seul utilisateur, donc pas de compteur par adresse ; remis à zéro au
+  redémarrage). Conséquence assumée : si l'application est ouverte au réseau local,
+  quelqu'un peut bloquer la connexion en ratant 5 essais toutes les 5 minutes.
+- **Sessions** : cookie signé sans état côté serveur. La déconnexion efface le cookie
+  du navigateur, mais une copie du cookie resterait valable 30 jours ; pour tout
+  invalider, changer `MEMENTO_SECRET_KEY`.
+- **Documentation d'API** : `/api/docs` et le schéma OpenAPI sont désactivés.
 - **Ports** : l'application est publiée sur 8090 (8000 et 8080 étaient déjà pris sur la
   machine de développement) ; la base n'est pas publiée.
 - **Tests du backend** : exécutés sur un vrai PostgreSQL, avec les vraies migrations
   (conteneur jetable `memento-test-db`, port 54329).
+- **Relecture en contexte neuf** : huit remarques, toutes traitées (limitation des
+  connexions contournable par une rafale de requêtes parallèles, ligne en trop pour une
+  échéance tombant un anniversaire, décomptes incohérents après l'échéance, erreur 500
+  sur des chemins statiques invalides, documentation d'API publique, âge cible arrondi
+  à la réouverture des réglages, échéance Insee au-delà de 130 ans, tests qui
+  recopiaient l'implémentation).

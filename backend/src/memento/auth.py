@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import getpass
+import threading
 import time
 from collections import deque
 
@@ -29,30 +30,35 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 class LoginThrottle:
-    """Refuse logins after too many recent failures.
+    """Refuse logins after too many recent failed attempts.
 
     One user, one password: the limit is global rather than per client address, so it
-    cannot be bypassed by changing address. It lives in memory and resets on restart.
+    cannot be bypassed by changing address. An attempt is counted before the (slow)
+    hash check and under a lock, so a burst of parallel requests cannot slip through.
+    It lives in memory and resets on restart.
     """
 
     def __init__(self, max_failures: int = MAX_FAILURES, window: float = WINDOW_SECONDS) -> None:
         self.max_failures = max_failures
         self.window = window
-        self._failures: deque[float] = deque()
+        self._attempts: deque[float] = deque()
+        self._lock = threading.Lock()
 
-    def _prune(self, now: float) -> None:
-        while self._failures and now - self._failures[0] > self.window:
-            self._failures.popleft()
-
-    def blocked(self, now: float | None = None) -> bool:
-        self._prune(time.monotonic() if now is None else now)
-        return len(self._failures) >= self.max_failures
-
-    def record_failure(self, now: float | None = None) -> None:
-        self._failures.append(time.monotonic() if now is None else now)
+    def try_acquire(self, now: float | None = None) -> bool:
+        """Count one attempt. False when the limit is already reached."""
+        now = time.monotonic() if now is None else now
+        with self._lock:
+            while self._attempts and now - self._attempts[0] > self.window:
+                self._attempts.popleft()
+            if len(self._attempts) >= self.max_failures:
+                return False
+            self._attempts.append(now)
+            return True
 
     def reset(self) -> None:
-        self._failures.clear()
+        """Forget past attempts, after a successful login."""
+        with self._lock:
+            self._attempts.clear()
 
 
 def require_auth(request: Request) -> None:

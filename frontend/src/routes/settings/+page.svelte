@@ -13,7 +13,7 @@
 	let birthDate = $state(initial?.birth_date ?? '');
 	let sex = $state<Sex | ''>(initial?.sex ?? '');
 	let mode = $state<DeadlineMode>(initial?.deadline_mode ?? 'insee');
-	let age = $state<number | null>(initial ? Math.round(initial.deadline_age) : 85);
+	let age = $state<number | null>(initial ? Math.round(initial.deadline_age * 10) / 10 : 85);
 	let deadlineDate = $state(initial?.deadline_date ?? '');
 
 	let suggestion = $state<Suggestion | null>(null);
@@ -123,7 +123,7 @@
 		{:else if mode === 'age'}
 			<label class="field">
 				<span>{t('settings.age')}</span>
-				<input type="number" bind:value={age} min="1" max="130" step="0.5" required />
+				<input type="number" bind:value={age} min="1" max="130" step="0.1" required />
 			</label>
 		{:else}
 			<label class="field">
