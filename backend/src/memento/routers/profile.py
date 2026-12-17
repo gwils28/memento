@@ -38,13 +38,13 @@ def read_profile(profile: ProfileDep) -> ProfileOut:
 @router.put("/profile")
 def write_profile(body: ProfileIn, session: SessionDep, today: TodayDep) -> ProfileOut:
     _check_birth_date(body.birth_date, today)
+    last_day = weeks.birthday(body.birth_date, weeks.MAX_AGE)
     if body.deadline_mode == "insee":
-        deadline = insee.suggest_deadline(body.birth_date, body.sex, today).deadline
+        deadline = min(insee.suggest_deadline(body.birth_date, body.sex, today).deadline, last_day)
     elif body.deadline_mode == "age":
         deadline = weeks.date_at_age(body.birth_date, body.deadline_age)
     else:
         deadline = body.deadline_date
-    last_day = weeks.birthday(body.birth_date, weeks.MAX_AGE)
     if not body.birth_date < deadline <= last_day:
         raise HTTPException(
             status.HTTP_422_UNPROCESSABLE_CONTENT,

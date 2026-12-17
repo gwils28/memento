@@ -83,23 +83,25 @@ class GridSummary:
 def summarize(birth: date, deadline: date, today: date) -> GridSummary:
     """Count weeks around `today`.
 
-    The current week is neither lived nor remaining: lived weeks are the complete ones
-    before it, remaining weeks run from the next one to the deadline week included.
-    Past the deadline, the extra weeks are reported as bonus.
+    The deadline is exclusive: the last week of the grid is the one holding the day
+    before it, so a deadline on the 85th birthday gives exactly 85 rows. Every week
+    before the current one is either lived (up to the last week of the grid) or bonus
+    (after it); the current week is counted in none of lived, bonus and remaining.
     """
     if birth > today:
         raise ValueError("birth date is in the future")
     if deadline <= birth:
         raise ValueError("deadline must be after the birth date")
     current = week_of(birth, today)
-    last = week_of(birth, deadline)
+    last = week_of(birth, deadline - timedelta(days=1))
+    bonus = max(0, current - last - 1)
     rows = max(current, last) // WEEKS_PER_YEAR + 1
     return GridSummary(
         current_index=current,
         deadline_index=last,
-        lived_weeks=current,
+        lived_weeks=current - bonus,
         remaining_weeks=max(0, last - current),
-        bonus_weeks=max(0, current - last),
+        bonus_weeks=bonus,
         rows=rows,
         year_starts=[birthday(birth, year) for year in range(rows + 1)],
     )

@@ -12,10 +12,9 @@ throttle = LoginThrottle()
 
 @router.post("/login")
 def login(body: LoginIn, request: Request, settings: SettingsDep) -> AuthOut:
-    if throttle.blocked():
+    if not throttle.try_acquire():
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "too many attempts, retry later")
     if not verify_password(body.password, settings.password_hash):
-        throttle.record_failure()
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "wrong password")
     throttle.reset()
     request.session[SESSION_KEY] = True

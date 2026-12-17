@@ -14,5 +14,7 @@ def test_frontend_files_spa_fallback_and_no_escape(tmp_path, settings):
     assert client.get("/favicon.svg").text == "<svg/>"
     assert client.get("/journal").text == "<html>app</html>"
     assert client.get("/..%2Fsecret.txt").text == "<html>app</html>"
+    assert client.get("/a%00b").text == "<html>app</html>"
+    assert client.get("/" + "a" * 5000).text == "<html>app</html>"
     assert client.get("/api/unknown").status_code == 404
     assert client.get("/api/health").status_code == 200

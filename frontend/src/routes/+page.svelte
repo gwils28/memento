@@ -64,7 +64,7 @@
 			age: formatNumber(data.profile?.deadline_age ?? 0, { maximumFractionDigits: 1 })
 		})}
 	</p>
-	{#if grid.bonus_weeks > 0}
+	{#if grid.current_index > grid.deadline_index}
 		<p class="alert amber">{t('home.pastDeadline')}</p>
 	{/if}
 
