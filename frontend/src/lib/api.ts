@@ -1,0 +1,60 @@
+import type { Grid, Profile, ProfileInput, Sex, Suggestion } from './types';
+
+export class ApiError extends Error {
+	constructor(
+		public status: number,
+		public detail: string
+	) {
+		super(detail);
+	}
+}
+
+type Fetch = typeof fetch;
+
+async function request<T>(method: string, path: string, body?: unknown, f: Fetch = fetch): Promise<T> {
+	const response = await f(`/api${path}`, {
+		method,
+		headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+		body: body === undefined ? undefined : JSON.stringify(body),
+		credentials: 'same-origin'
+	});
+	if (response.status === 401 && !path.startsWith('/auth/')) {
+		// The session expired: back to the login page.
+		location.assign('/login');
+	}
+	if (!response.ok) {
+		let detail = response.statusText;
+		try {
+			const payload = await response.json();
+			detail = typeof payload.detail === 'string' ? payload.detail : JSON.stringify(payload.detail);
+		} catch {
+			// keep the status text
+		}
+		throw new ApiError(response.status, detail);
+	}
+	return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
+}
+
+/** Resolve to null instead of throwing when the resource does not exist. */
+async function orNull<T>(promise: Promise<T>): Promise<T | null> {
+	try {
+		return await promise;
+	} catch (error) {
+		if (error instanceof ApiError && error.status === 404) return null;
+		throw error;
+	}
+}
+
+export const api = {
+	me: (f?: Fetch) => request<{ authenticated: boolean }>('GET', '/auth/me', undefined, f),
+	login: (password: string) => request<{ authenticated: boolean }>('POST', '/auth/login', { password }),
+	logout: () => request<{ authenticated: boolean }>('POST', '/auth/logout'),
+	profile: (f?: Fetch) => orNull(request<Profile>('GET', '/profile', undefined, f)),
+	saveProfile: (body: ProfileInput) => request<Profile>('PUT', '/profile', body),
+	suggestion: (birthDate: string, sex: Sex | null) =>
+		request<Suggestion>(
+			'GET',
+			`/deadline/suggestion?birth_date=${birthDate}${sex ? `&sex=${sex}` : ''}`
+		),
+	grid: () => request<Grid>('GET', '/grid')
+};

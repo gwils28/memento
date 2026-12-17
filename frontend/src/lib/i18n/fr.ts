@@ -1,0 +1,75 @@
+export const fr = {
+	'app.tagline': 'Ta vie en semaines',
+	'nav.grid': 'Grille',
+	'nav.settings': 'Réglages',
+	'nav.logout': 'Déconnexion',
+	'nav.theme': 'Basculer entre thème clair et sombre',
+	'nav.language': 'Switch to English',
+
+	'common.save': 'Enregistrer',
+	'common.saved': 'Enregistré.',
+	'common.cancel': 'Annuler',
+	'common.delete': 'Supprimer',
+	'common.edit': 'Modifier',
+	'common.add': 'Ajouter',
+	'common.close': 'Fermer',
+	'common.error': 'Une erreur est survenue : {detail}',
+	'common.loading': 'Chargement…',
+
+	'login.title': 'Memento',
+	'login.lead': 'Ta vie, une case par semaine.',
+	'login.password': 'Mot de passe',
+	'login.submit': 'Entrer',
+	'login.wrong': 'Mot de passe incorrect.',
+	'login.throttled': 'Trop de tentatives. Réessaie dans quelques minutes.',
+
+	'home.title': 'Semaine {week} de ta {year} année',
+	'home.lead': 'Chaque case est une semaine. Chaque ligne, une année de ta vie.',
+	'home.lived': 'semaines vécues',
+	'home.remaining': 'semaines restantes',
+	'home.percent': 'de la grille écoulée',
+	'home.bonus': 'semaines en plus',
+	'home.deadline': 'Échéance : {date} ({age} ans)',
+	'home.pastDeadline':
+		'Tu as dépassé ton échéance. Chaque semaine depuis est une semaine en plus.',
+
+	'grid.label': 'Grille des semaines de vie',
+	'grid.age': 'Âge',
+	'grid.legend.lived': 'vécue',
+	'grid.legend.current': 'en cours',
+	'grid.legend.remaining': 'restante',
+	'grid.legend.bonus': 'en plus',
+	'grid.cell': 'Âge {age}, semaine {week}',
+
+	'week.title': 'Semaine {week}, {age} ans',
+	'week.range': 'Du {start} au {end}',
+	'week.state.lived': 'Semaine vécue',
+	'week.state.current': 'Semaine en cours',
+	'week.state.remaining': 'Semaine à venir',
+	'week.state.bonus': 'Semaine en plus, au-delà de ton échéance',
+	'week.state.beyond': "Au-delà de l'échéance",
+	'week.pick': 'Clique sur une case pour voir la semaine.',
+
+	'settings.title': 'Réglages',
+	'settings.welcome':
+		'Bienvenue. Pour dessiner ta grille, il faut ta date de naissance et une échéance.',
+	'settings.birth': 'Date de naissance',
+	'settings.sex': 'Sexe (pour la suggestion Insee)',
+	'settings.sex.F': 'Femme',
+	'settings.sex.M': 'Homme',
+	'settings.sex.none': 'Non précisé',
+	'settings.deadline': 'Échéance',
+	'settings.mode.insee': 'Suggestion Insee',
+	'settings.mode.age': 'Âge cible',
+	'settings.mode.date': 'Date précise',
+	'settings.age': 'Âge cible (années)',
+	'settings.date': "Date d'échéance",
+	'settings.suggestion':
+		"À ton âge, l'espérance de vie restante est de {years} ans : échéance le {date}, à {age} ans.",
+	'settings.suggestion.averaged': 'Sans sexe renseigné : moyenne simple des tables femmes et hommes.',
+	'settings.suggestion.caveat':
+		"C'est une espérance de vie du moment (conditions de mortalité de {year}), pas une prévision individuelle.",
+	'settings.suggestion.source': 'Source : {title}',
+	'settings.error.birthLocked':
+		'La date de naissance ne peut plus changer : des entrées de journal y sont rattachées.'
+};
