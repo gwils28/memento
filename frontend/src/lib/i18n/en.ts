@@ -1,0 +1,75 @@
+import type { fr } from './fr';
+
+export const en: Record<keyof typeof fr, string> = {
+	'app.tagline': 'Your life in weeks',
+	'nav.grid': 'Grid',
+	'nav.settings': 'Settings',
+	'nav.logout': 'Log out',
+	'nav.theme': 'Toggle light and dark theme',
+	'nav.language': 'Passer en français',
+
+	'common.save': 'Save',
+	'common.saved': 'Saved.',
+	'common.cancel': 'Cancel',
+	'common.delete': 'Delete',
+	'common.edit': 'Edit',
+	'common.add': 'Add',
+	'common.close': 'Close',
+	'common.error': 'Something went wrong: {detail}',
+	'common.loading': 'Loading…',
+
+	'login.title': 'Memento',
+	'login.lead': 'Your life, one box per week.',
+	'login.password': 'Password',
+	'login.submit': 'Enter',
+	'login.wrong': 'Wrong password.',
+	'login.throttled': 'Too many attempts. Try again in a few minutes.',
+
+	'home.title': 'Week {week} of your {year} year',
+	'home.lead': 'Each box is a week. Each row, a year of your life.',
+	'home.lived': 'weeks lived',
+	'home.remaining': 'weeks remaining',
+	'home.percent': 'of the grid elapsed',
+	'home.bonus': 'bonus weeks',
+	'home.deadline': 'Deadline: {date} (age {age})',
+	'home.pastDeadline': 'You are past your deadline. Every week since is a bonus week.',
+
+	'grid.label': 'Grid of the weeks of your life',
+	'grid.age': 'Age',
+	'grid.legend.lived': 'lived',
+	'grid.legend.current': 'current',
+	'grid.legend.remaining': 'remaining',
+	'grid.legend.bonus': 'bonus',
+	'grid.cell': 'Age {age}, week {week}',
+
+	'week.title': 'Week {week}, age {age}',
+	'week.range': 'From {start} to {end}',
+	'week.state.lived': 'Week lived',
+	'week.state.current': 'Current week',
+	'week.state.remaining': 'Week to come',
+	'week.state.bonus': 'Bonus week, past your deadline',
+	'week.state.beyond': 'Beyond the deadline',
+	'week.pick': 'Click a box to see the week.',
+
+	'settings.title': 'Settings',
+	'settings.welcome': 'Welcome. To draw your grid, we need your birth date and a deadline.',
+	'settings.birth': 'Birth date',
+	'settings.sex': 'Sex (for the Insee suggestion)',
+	'settings.sex.F': 'Female',
+	'settings.sex.M': 'Male',
+	'settings.sex.none': 'Not specified',
+	'settings.deadline': 'Deadline',
+	'settings.mode.insee': 'Insee suggestion',
+	'settings.mode.age': 'Target age',
+	'settings.mode.date': 'Exact date',
+	'settings.age': 'Target age (years)',
+	'settings.date': 'Deadline date',
+	'settings.suggestion':
+		'At your age, the remaining life expectancy is {years} years: deadline on {date}, at age {age}.',
+	'settings.suggestion.averaged': 'No sex given: plain mean of the female and male tables.',
+	'settings.suggestion.caveat':
+		'This is a period life expectancy (mortality conditions of {year}, France), not an individual forecast.',
+	'settings.suggestion.source': 'Source: {title}',
+	'settings.error.birthLocked':
+		'The birth date can no longer change: journal entries are attached to it.'
+};
