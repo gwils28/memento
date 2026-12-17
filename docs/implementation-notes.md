@@ -38,3 +38,14 @@ Déviations par rapport à `SPEC.md` et choix faits en cours de route, par tranc
   sur des chemins statiques invalides, documentation d'API publique, âge cible arrondi
   à la réouverture des réglages, échéance Insee au-delà de 130 ans, tests qui
   recopiaient l'implémentation).
+
+## Tranche 2 : statistiques et compteurs
+
+- **Étés** : comptés par leur premier jour, le 21 juin (hémisphère nord). **Week-ends** :
+  comptés par leur samedi. **Anniversaires** : ceux qui tombent après aujourd'hui,
+  jusqu'à l'échéance incluse.
+- **Pourcentage écoulé** : en jours (jours vécus sur jours entre la naissance et
+  l'échéance), alors que celui de l'accueil est en semaines de grille.
+- **Compteurs** : occurrences restantes = fréquence annuelle x jours restants / 365,25,
+  arrondi à l'entier inférieur, jusqu'à la date de fin du compteur ou l'échéance, la
+  première des deux.
