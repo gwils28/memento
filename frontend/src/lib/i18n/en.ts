@@ -71,5 +71,26 @@ export const en: Record<keyof typeof fr, string> = {
 		'This is a period life expectancy (mortality conditions of {year}, France), not an individual forecast.',
 	'settings.suggestion.source': 'Source: {title}',
 	'settings.error.birthLocked':
-		'The birth date can no longer change: journal entries are attached to it.'
+		'The birth date can no longer change: journal entries are attached to it.',
+
+	'nav.stats': 'Figures',
+	'stats.title': 'Your life in figures',
+	'stats.lead': 'What is behind you, and what is left if you reach your deadline.',
+	'stats.lived': 'Lived',
+	'stats.remaining': 'Remaining',
+	'stats.days': 'days',
+	'stats.weeks': 'weeks',
+	'stats.percent': 'of the way',
+	'stats.birthdays': 'birthdays',
+	'stats.summers': 'summers',
+	'stats.weekends': 'weekends',
+	'stats.summers.note': 'Summers are counted on 21 June, weekends on Saturdays.',
+	'counters.title': 'Counters',
+	'counters.lead': 'What you do a few times a year, turned into the number of times left.',
+	'counters.empty': 'No counter yet. Add for example "See my parents, 6 times a year".',
+	'counters.label': 'What',
+	'counters.perYear': 'Times a year',
+	'counters.endDate': 'Until (optional)',
+	'counters.remaining': 'times left',
+	'counters.until': '{rate} times a year, until {date}'
 };

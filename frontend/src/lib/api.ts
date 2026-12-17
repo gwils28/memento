@@ -1,4 +1,13 @@
-import type { Grid, Profile, ProfileInput, Sex, Suggestion } from './types';
+import type {
+	Counter,
+	CounterInput,
+	Grid,
+	Profile,
+	ProfileInput,
+	Sex,
+	Stats,
+	Suggestion
+} from './types';
 
 export class ApiError extends Error {
 	constructor(
@@ -56,5 +65,10 @@ export const api = {
 			'GET',
 			`/deadline/suggestion?birth_date=${birthDate}${sex ? `&sex=${sex}` : ''}`
 		),
-	grid: () => request<Grid>('GET', '/grid')
+	grid: () => request<Grid>('GET', '/grid'),
+	stats: () => request<Stats>('GET', '/stats'),
+	createCounter: (body: CounterInput) => request<Counter>('POST', '/counters', body),
+	updateCounter: (id: number, body: CounterInput) =>
+		request<Counter>('PUT', `/counters/${id}`, body),
+	deleteCounter: (id: number) => request<void>('DELETE', `/counters/${id}`)
 };

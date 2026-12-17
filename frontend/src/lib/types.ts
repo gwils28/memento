@@ -41,3 +41,29 @@ export interface Grid {
 	/** One date per row plus the end of the last row. */
 	year_starts: string[];
 }
+
+export interface CounterInput {
+	label: string;
+	per_year: number;
+	end_date: string | null;
+}
+
+export interface Counter extends CounterInput {
+	id: number;
+	remaining: number;
+	until: string;
+}
+
+export interface Stats {
+	today: string;
+	days_lived: number;
+	days_remaining: number;
+	weeks_lived: number;
+	weeks_remaining: number;
+	percent_elapsed: number;
+	birthdays_remaining: number;
+	summers_remaining: number;
+	weekends_remaining: number;
+	past_deadline: boolean;
+	counters: Counter[];
+}
