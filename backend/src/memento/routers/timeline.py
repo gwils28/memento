@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from memento import weeks
-from memento.deps import ProfileDep, SessionDep, TodayDep
+from memento.deps import ItemId, ProfileDep, SessionDep, TodayDep
 from memento.models import Milestone, Period, Profile
 from memento.schemas import MilestoneIn, MilestoneOut, PeriodIn, PeriodOut
 
@@ -99,7 +99,7 @@ def create_period(
 
 @router.put("/periods/{period_id}")
 def update_period(
-    period_id: int, body: PeriodIn, profile: ProfileDep, session: SessionDep, today: TodayDep
+    period_id: ItemId, body: PeriodIn, profile: ProfileDep, session: SessionDep, today: TodayDep
 ) -> PeriodOut:
     _check_period(body, profile)
     period = _get(session, Period, period_id)
@@ -110,7 +110,7 @@ def update_period(
 
 
 @router.delete("/periods/{period_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_period(period_id: int, session: SessionDep) -> Response:
+def delete_period(period_id: ItemId, session: SessionDep) -> Response:
     session.delete(_get(session, Period, period_id))
     session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
@@ -136,7 +136,7 @@ def create_milestone(
 
 @router.put("/milestones/{milestone_id}")
 def update_milestone(
-    milestone_id: int,
+    milestone_id: ItemId,
     body: MilestoneIn,
     profile: ProfileDep,
     session: SessionDep,
@@ -151,7 +151,7 @@ def update_milestone(
 
 
 @router.delete("/milestones/{milestone_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_milestone(milestone_id: int, session: SessionDep) -> Response:
+def delete_milestone(milestone_id: ItemId, session: SessionDep) -> Response:
     session.delete(_get(session, Milestone, milestone_id))
     session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)

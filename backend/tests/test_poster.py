@@ -4,6 +4,8 @@ from datetime import date
 from memento.poster import PosterPeriod, render_poster
 from memento.weeks import summarize
 
+EM_DASH = chr(0x2014)
+
 BIRTH = date(1990, 5, 15)
 TODAY = date(2026, 12, 17)
 SVG = "{http://www.w3.org/2000/svg}"
@@ -55,10 +57,10 @@ def test_poster_colours_lived_weeks_of_a_period_and_tints_future_ones():
     assert drawn[3000].get("fill-opacity") == "0.3"
 
 
-def test_poster_text_follows_the_language_and_is_escaped():
+def test_poster_text_and_numbers_follow_the_language():
     french, english = poster(lang="fr"), poster(lang="en")
     assert "semaines vécues" in french
     assert "weeks lived" in english
     assert "1 902" in french.replace("\u202f", " ")
     assert "1,902" in english
-    assert "\u2014" not in french + english
+    assert EM_DASH not in french + english

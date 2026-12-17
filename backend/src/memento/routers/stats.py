@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, Response, status
 from sqlalchemy import select
 
 from memento import stats, weeks
-from memento.deps import ProfileDep, SessionDep, TodayDep
+from memento.deps import ItemId, ProfileDep, SessionDep, TodayDep
 from memento.models import Counter
 from memento.routers import timeline
 from memento.schemas import CounterIn, CounterOut, StatsOut
@@ -43,7 +43,8 @@ def read_stats(profile: ProfileDep, session: SessionDep, today: TodayDep) -> Sta
         today=today,
         days_lived=figures.days_lived,
         days_remaining=figures.days_remaining,
-        weeks_lived=summary.lived_weeks,
+        # Every week before the current one, including those past the deadline.
+        weeks_lived=summary.lived_weeks + summary.bonus_weeks,
         weeks_remaining=summary.remaining_weeks,
         percent_elapsed=round(figures.percent_elapsed, 2),
         birthdays_remaining=figures.birthdays_remaining,
@@ -71,7 +72,7 @@ def create_counter(
 
 @router.put("/counters/{counter_id}")
 def update_counter(
-    counter_id: int, body: CounterIn, profile: ProfileDep, session: SessionDep, today: TodayDep
+    counter_id: ItemId, body: CounterIn, profile: ProfileDep, session: SessionDep, today: TodayDep
 ) -> CounterOut:
     counter = _get_counter(session, counter_id)
     for field, value in body.model_dump().items():
@@ -81,7 +82,7 @@ def update_counter(
 
 
 @router.delete("/counters/{counter_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_counter(counter_id: int, session: SessionDep) -> Response:
+def delete_counter(counter_id: ItemId, session: SessionDep) -> Response:
     session.delete(_get_counter(session, counter_id))
     session.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
