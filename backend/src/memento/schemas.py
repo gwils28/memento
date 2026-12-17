@@ -194,3 +194,13 @@ class GoalOut(GoalIn):
     # Day the goal was marked done or dropped.
     closed_on: date | None
     overdue: bool
+
+
+class QuoteOut(BaseModel):
+    text: str
+    author: str
+    work: str
+    ref: str
+    translator: str
+    year: int
+    url: str
