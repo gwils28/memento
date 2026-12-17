@@ -49,3 +49,14 @@ Déviations par rapport à `SPEC.md` et choix faits en cours de route, par tranc
 - **Compteurs** : occurrences restantes = fréquence annuelle x jours restants / 365,25,
   arrondi à l'entier inférieur, jusqu'à la date de fin du compteur ou l'échéance, la
   première des deux.
+
+## Tranche 3 : périodes et jalons
+
+- **Couleurs** : sept clés de la charte (`moss`, `leaf`, `amber`, `ochre`, `brick`,
+  `clay`, `stone`), identiques en clair et en sombre.
+- **Chevauchement** : la période qui a commencé le plus tard recouvre les autres.
+- **Période en cours** : dessinée jusqu'à la semaine courante ; si elle n'a pas encore
+  commencé, sur sa seule première semaine.
+- **Date de naissance** : elle ne peut pas être repoussée après la plus ancienne
+  période ou le plus ancien jalon (réponse 409), sinon ils sortiraient de la grille.
+- **Bornes** : périodes et jalons doivent tomber entre la naissance et les 130 ans.
