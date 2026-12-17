@@ -74,3 +74,14 @@ Déviations par rapport à `SPEC.md` et choix faits en cours de route, par tranc
   notification système, comme prévu dans la spec).
 - **Journal en clair** : les notes ne sont pas chiffrées en base (choix de l'interview :
   mot de passe unique, sans chiffrement du journal).
+
+## Tranche 5 : objectifs
+
+- **Statuts** : `open`, `done` (tenu), `dropped` (abandonné). La date de clôture est
+  posée au passage à `done` ou `dropped`, conservée si l'objectif clos est modifié,
+  effacée s'il est rouvert.
+- **En retard** : objectif encore ouvert dont la date cible est passée (pas le jour
+  même).
+- **Grille** : seuls les objectifs ouverts sont dessinés (losange ambre).
+- **Taux de tenue** : objectifs tenus sur objectifs clos, calculé dans l'interface.
+- **Date de naissance** : la garde de la tranche 3 couvre aussi les objectifs.
