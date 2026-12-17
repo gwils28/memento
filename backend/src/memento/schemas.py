@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 from datetime import date
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 from memento.weeks import MAX_AGE
 
 Sex = Literal["F", "M"]
 DeadlineMode = Literal["insee", "age", "date"]
+# Keys of the charter palette; the frontend maps them to colours.
+PeriodColor = Literal["moss", "leaf", "amber", "ochre", "brick", "clay", "stone"]
+Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 
 
 class LoginIn(BaseModel):
@@ -67,10 +70,12 @@ class GridOut(BaseModel):
     remaining_weeks: int
     bonus_weeks: int
     year_starts: list[date]
+    periods: list[PeriodOut]
+    milestones: list[MilestoneOut]
 
 
 class CounterIn(BaseModel):
-    label: str = Field(min_length=1, max_length=120)
+    label: Label
     per_year: float = Field(gt=0, le=10_000)
     end_date: date | None = None
 
@@ -94,3 +99,40 @@ class StatsOut(BaseModel):
     weekends_remaining: int
     past_deadline: bool
     counters: list[CounterOut]
+    next_milestones: list[MilestoneOut]
+
+
+class PeriodIn(BaseModel):
+    label: Label
+    color: PeriodColor
+    start_date: date
+    # Inclusive last day; none while the period is ongoing.
+    end_date: date | None = None
+
+    @model_validator(mode="after")
+    def _ends_after_it_starts(self) -> Self:
+        if self.end_date is not None and self.end_date < self.start_date:
+            raise ValueError("end_date is before start_date")
+        return self
+
+
+class PeriodOut(PeriodIn):
+    id: int
+    # First and last week of the grid covered by the period, both included.
+    start_index: int
+    end_index: int
+    ongoing: bool
+
+
+class MilestoneIn(BaseModel):
+    label: Label
+    date: date
+    note: str | None = Field(default=None, max_length=2000)
+
+
+class MilestoneOut(MilestoneIn):
+    id: int
+    index: int
+    # Negative once the milestone is behind.
+    weeks_until: int
+    days_until: int

@@ -8,9 +8,11 @@ from sqlalchemy import select
 from memento import stats, weeks
 from memento.deps import ProfileDep, SessionDep, TodayDep
 from memento.models import Counter
+from memento.routers import timeline
 from memento.schemas import CounterIn, CounterOut, StatsOut
 
 router = APIRouter(prefix="/api", tags=["stats"])
+NEXT_MILESTONES = 5
 
 
 def _counter_out(counter: Counter, today: date, deadline: date) -> CounterOut:
@@ -49,6 +51,11 @@ def read_stats(profile: ProfileDep, session: SessionDep, today: TodayDep) -> Sta
         weekends_remaining=figures.weekends_remaining,
         past_deadline=figures.past_deadline,
         counters=[_counter_out(counter, today, profile.deadline_date) for counter in counters],
+        next_milestones=[
+            milestone
+            for milestone in timeline.list_milestones(session, profile, today)
+            if milestone.days_until > 0
+        ][:NEXT_MILESTONES],
     )
 
 
