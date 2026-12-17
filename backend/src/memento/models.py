@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date, datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, DateTime, Numeric, String, func
+from sqlalchemy import CheckConstraint, DateTime, Numeric, String, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from memento.db import Base
@@ -46,3 +46,31 @@ class Counter(Base):
     # Last day it can happen, when that is earlier than the deadline.
     end_date: Mapped[date | None]
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class Period(Base):
+    """A stretch of life shown as coloured weeks. `end_date` is inclusive; none = ongoing."""
+
+    __tablename__ = "period"
+    __table_args__ = (
+        CheckConstraint(
+            "end_date is null or end_date >= start_date", name="period_end_after_start"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    label: Mapped[str] = mapped_column(String(120))
+    color: Mapped[str] = mapped_column(String(16))
+    start_date: Mapped[date]
+    end_date: Mapped[date | None]
+
+
+class Milestone(Base):
+    """A dated event, past or future."""
+
+    __tablename__ = "milestone"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    label: Mapped[str] = mapped_column(String(120))
+    date: Mapped[date]
+    note: Mapped[str | None] = mapped_column(Text)

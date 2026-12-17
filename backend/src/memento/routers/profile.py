@@ -4,10 +4,12 @@ from datetime import date
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, status
+from sqlalchemy import func, select
 
 from memento import insee, weeks
 from memento.deps import ProfileDep, SessionDep, TodayDep
-from memento.models import PROFILE_ID, Profile
+from memento.models import PROFILE_ID, Milestone, Period, Profile
+from memento.routers import timeline
 from memento.schemas import GridOut, ProfileIn, ProfileOut, Sex, SuggestionOut
 
 router = APIRouter(prefix="/api", tags=["profile"])
@@ -51,6 +53,18 @@ def write_profile(body: ProfileIn, session: SessionDep, today: TodayDep) -> Prof
             f"deadline must be after the birth date and at most {weeks.MAX_AGE} years later",
         )
 
+    # Everything on the timeline must stay on the grid, which starts at birth.
+    firsts = (
+        session.scalar(select(func.min(Period.start_date))),
+        session.scalar(select(func.min(Milestone.date))),
+    )
+    earliest = min((day for day in firsts if day is not None), default=None)
+    if earliest is not None and body.birth_date > earliest:
+        raise HTTPException(
+            status.HTTP_409_CONFLICT,
+            f"a period or milestone is dated {earliest.isoformat()}, before this birth date",
+        )
+
     profile = session.get(Profile, PROFILE_ID)
     if profile is None:
         profile = Profile(id=PROFILE_ID)
@@ -82,7 +96,7 @@ def deadline_suggestion(
 
 
 @router.get("/grid")
-def read_grid(profile: ProfileDep, today: TodayDep) -> GridOut:
+def read_grid(profile: ProfileDep, session: SessionDep, today: TodayDep) -> GridOut:
     summary = weeks.summarize(profile.birth_date, profile.deadline_date, today)
     return GridOut(
         today=today,
@@ -96,4 +110,6 @@ def read_grid(profile: ProfileDep, today: TodayDep) -> GridOut:
         remaining_weeks=summary.remaining_weeks,
         bonus_weeks=summary.bonus_weeks,
         year_starts=summary.year_starts,
+        periods=timeline.list_periods(session, profile, today),
+        milestones=timeline.list_milestones(session, profile, today),
     )
