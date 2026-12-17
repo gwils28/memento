@@ -124,5 +124,25 @@ export const en: Record<keyof typeof fr, string> = {
 	'milestones.ago': '{weeks} weeks ago',
 	'milestones.thisWeek': 'this week',
 	'milestones.next': 'Next milestones',
-	'grid.legend.milestone': 'milestone'
+	'grid.legend.milestone': 'milestone',
+
+	'nav.journal': 'Journal',
+	'journal.title': 'Journal',
+	'journal.lead': 'One note per week, so that the boxes do not all look the same.',
+	'journal.empty': 'Nothing written yet. Click a week on the grid to start.',
+	'journal.note': 'This week',
+	'journal.placeholder': 'What happened, what you want to remember…',
+	'journal.mood': 'Mood',
+	'journal.mood.value': 'Mood {n} out of 5',
+	'journal.week': 'Week {week}, age {age}',
+	'journal.count': '{n} weeks written',
+	'journal.count.one': '{n} week written',
+	'journal.future': 'This week is still to come: nothing to write yet.',
+	'journal.open': 'Open on the grid',
+	'reminder.todo': 'You have not written anything for the current week yet.',
+	'reminder.write': 'Write now',
+	'reminder.streak': '{n} weeks written in a row',
+	'grid.legend.journal': 'written',
+	'settings.error.birthBeforeEntries':
+		'The birth date cannot be later than an existing period or milestone.'
 };

@@ -89,6 +89,9 @@
 	{#if grid.bonus_weeks > 0}
 		<li><span class="cell bonus"></span>{t('grid.legend.bonus')}</li>
 	{/if}
+	{#if grid.journal.length > 0}
+		<li><span class="cell lived journal"></span>{t('grid.legend.journal')}</li>
+	{/if}
 	{#if grid.milestones.length > 0}
 		<li><span class="cell lived milestone"></span>{t('grid.legend.milestone')}</li>
 	{/if}

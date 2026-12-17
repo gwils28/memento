@@ -1,5 +1,7 @@
 <script lang="ts">
 	import { api } from '#lib/api.ts';
+	import { page } from '$app/state';
+	import JournalEditor from '#lib/components/JournalEditor.svelte';
 	import WeekGrid from '#lib/components/WeekGrid.svelte';
 	import WeekPanel from '#lib/components/WeekPanel.svelte';
 	import {
@@ -26,10 +28,19 @@
 		grid && selected !== null ? milestonesInWeek(grid, selected) : []
 	);
 
+	const selectedHasEntry = $derived(
+		grid !== null && selected !== null && grid.journal.some((entry) => entry.index === selected)
+	);
+
 	async function load() {
 		try {
 			grid = await api.grid();
-			selected = grid.current_index;
+			if (selected === null) {
+				// A link from the journal page can point at a week: /?week=1234
+				const asked = Number(page.url.searchParams.get('week') ?? NaN);
+				const last = grid.rows * grid.weeks_per_year - 1;
+				selected = Number.isInteger(asked) && asked >= 0 && asked <= last ? asked : grid.current_index;
+			}
 		} catch (cause) {
 			error = t('common.error', { detail: String(cause) });
 		}
@@ -79,11 +90,30 @@
 		<p class="alert amber">{t('home.pastDeadline')}</p>
 	{/if}
 
+	{#if !grid.reminder.current_week_done}
+		<p class="alert amber reminder">
+			{t('reminder.todo')}
+			<button class="button small" onclick={() => (selected = grid?.current_index ?? null)}>
+				{t('reminder.write')}
+			</button>
+		</p>
+	{/if}
+	{#if grid.reminder.streak > 1}
+		<p><span class="badge">{t('reminder.streak', { n: grid.reminder.streak })}</span></p>
+	{/if}
+
 	<div class="layout">
 		<div class="grid-wrap">
 			<WeekGrid {grid} {decorations} bind:selected />
 		</div>
 		<WeekPanel {grid} index={selected}>
+			{#if selected !== null}
+				{#if selected <= grid.current_index}
+					<JournalEditor index={selected} hasEntry={selectedHasEntry} onchange={load} />
+				{:else}
+					<p class="muted future">{t('journal.future')}</p>
+				{/if}
+			{/if}
 			{#if weekMilestones.length > 0}
 				<ul class="week-items">
 					{#each weekMilestones as milestone (milestone.id)}
@@ -113,6 +143,16 @@
 {/if}
 
 <style>
+	.reminder {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+	}
+	.future {
+		font-size: 0.9rem;
+		margin: 0.75rem 0 0;
+	}
 	.week-items {
 		list-style: none;
 		padding: 0;

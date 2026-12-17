@@ -125,5 +125,25 @@ export const fr = {
 	'milestones.ago': 'il y a {weeks} semaines',
 	'milestones.thisWeek': 'cette semaine',
 	'milestones.next': 'Prochains jalons',
-	'grid.legend.milestone': 'jalon'
+	'grid.legend.milestone': 'jalon',
+
+	'nav.journal': 'Journal',
+	'journal.title': 'Journal',
+	'journal.lead': 'Une note par semaine, pour que les cases ne soient pas toutes pareilles.',
+	'journal.empty': "Rien d'écrit pour l'instant. Clique sur une semaine de la grille pour commencer.",
+	'journal.note': 'Cette semaine',
+	'journal.placeholder': "Ce qui s'est passé, ce que tu veux retenir…",
+	'journal.mood': 'Humeur',
+	'journal.mood.value': 'Humeur {n} sur 5',
+	'journal.week': 'Semaine {week}, {age} ans',
+	'journal.count': '{n} semaines renseignées',
+	'journal.count.one': '{n} semaine renseignée',
+	'journal.future': 'Cette semaine est encore à venir : rien à écrire pour le moment.',
+	'journal.open': 'Ouvrir sur la grille',
+	'reminder.todo': "Tu n'as encore rien noté pour la semaine en cours.",
+	'reminder.write': 'Écrire maintenant',
+	'reminder.streak': '{n} semaines renseignées d’affilée',
+	'grid.legend.journal': 'renseignée',
+	'settings.error.birthBeforeEntries':
+		'La date de naissance ne peut pas être postérieure à une période ou un jalon existant.'
 };

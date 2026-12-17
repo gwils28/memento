@@ -36,7 +36,12 @@ const grid: Grid = {
 	bonus_weeks: 0,
 	year_starts: ['1990-05-15', '1991-05-15', '1992-05-15'],
 	periods: [period(2, 'amber', 10, 12), period(1, 'leaf', 5, 20), period(3, 'brick', 100, 400)],
-	milestones: [milestone(1, 11), milestone(2, 30), milestone(3, 999)]
+	milestones: [milestone(1, 11), milestone(2, 30), milestone(3, 999)],
+	journal: [
+		{ index: 30, mood: 4 },
+		{ index: 59, mood: null }
+	],
+	reminder: { current_week_done: false, streak: 1 }
 };
 
 describe('buildDecorations', () => {
@@ -61,7 +66,12 @@ describe('buildDecorations', () => {
 
 	it('marks milestones, also inside a period', () => {
 		expect(cells.get(11)).toEqual({ color: 'var(--period-amber)', milestone: true });
-		expect(cells.get(30)).toEqual({ milestone: true });
+		expect(cells.get(30)).toEqual({ milestone: true, journal: true });
+	});
+
+	it('marks written weeks', () => {
+		expect(cells.get(59)).toEqual({ journal: true });
+		expect(cells.get(58)).toBeUndefined();
 	});
 });
 

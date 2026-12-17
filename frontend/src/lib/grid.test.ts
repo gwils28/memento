@@ -15,7 +15,9 @@ const grid: Grid = {
 	bonus_weeks: 0,
 	year_starts: ['1990-05-15', '1991-05-15', '1992-05-15', '1993-05-15'],
 	periods: [],
-	milestones: []
+	milestones: [],
+	journal: [],
+	reminder: { current_week_done: false, streak: 0 }
 };
 
 describe('cellState', () => {

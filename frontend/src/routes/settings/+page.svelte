@@ -64,7 +64,11 @@
 		} catch (cause) {
 			error =
 				cause instanceof ApiError && cause.status === 409
-					? t('settings.error.birthLocked')
+					? t(
+							cause.detail.includes('journal')
+								? 'settings.error.birthLocked'
+								: 'settings.error.birthBeforeEntries'
+						)
 					: t('common.error', { detail: cause instanceof Error ? cause.message : String(cause) });
 		} finally {
 			busy = false;
