@@ -60,3 +60,17 @@ Déviations par rapport à `SPEC.md` et choix faits en cours de route, par tranc
 - **Date de naissance** : elle ne peut pas être repoussée après la plus ancienne
   période ou le plus ancien jalon (réponse 409), sinon ils sortiraient de la grille.
 - **Bornes** : périodes et jalons doivent tomber entre la naissance et les 130 ans.
+
+## Tranche 4 : journal et rappel
+
+- **Clé d'une entrée** : l'indice global de la semaine de vie. D'où le verrou : la date
+  de naissance ne peut plus changer dès qu'une entrée existe (réponse 409).
+- **Semaines futures** : on ne peut écrire que pour une semaine déjà commencée.
+- **Série** : nombre de semaines renseignées d'affilée en remontant depuis la semaine en
+  cours. Tant que la semaine en cours n'est pas renseignée, la série qui s'arrête à la
+  semaine précédente compte encore ; elle n'est rompue qu'après une semaine entière
+  sans entrée.
+- **Rappel** : bandeau à l'accueil, dans l'application seulement (ni e-mail ni
+  notification système, comme prévu dans la spec).
+- **Journal en clair** : les notes ne sont pas chiffrées en base (choix de l'interview :
+  mot de passe unique, sans chiffrement du journal).
