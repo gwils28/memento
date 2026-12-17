@@ -8,8 +8,8 @@ from sqlalchemy import func, select
 
 from memento import insee, weeks
 from memento.deps import ProfileDep, SessionDep, TodayDep
-from memento.models import PROFILE_ID, Milestone, Period, Profile
-from memento.routers import timeline
+from memento.models import PROFILE_ID, JournalEntry, Milestone, Period, Profile
+from memento.routers import journal, timeline
 from memento.schemas import GridOut, ProfileIn, ProfileOut, Sex, SuggestionOut
 
 router = APIRouter(prefix="/api", tags=["profile"])
@@ -66,6 +66,15 @@ def write_profile(body: ProfileIn, session: SessionDep, today: TodayDep) -> Prof
         )
 
     profile = session.get(Profile, PROFILE_ID)
+    if (
+        profile is not None
+        and profile.birth_date != body.birth_date
+        and session.scalar(select(func.count()).select_from(JournalEntry))
+    ):
+        # Entries are keyed by week of life: moving the birth date would shift them all.
+        raise HTTPException(
+            status.HTTP_409_CONFLICT, "birth date is locked by existing journal entries"
+        )
     if profile is None:
         profile = Profile(id=PROFILE_ID)
         session.add(profile)
@@ -112,4 +121,6 @@ def read_grid(profile: ProfileDep, session: SessionDep, today: TodayDep) -> Grid
         year_starts=summary.year_starts,
         periods=timeline.list_periods(session, profile, today),
         milestones=timeline.list_milestones(session, profile, today),
+        journal=(marks := journal.list_marks(session)),
+        reminder=journal.reminder(marks, summary.current_index),
     )
