@@ -71,5 +71,27 @@ export const fr = {
 		"C'est une espérance de vie du moment (conditions de mortalité de {year}), pas une prévision individuelle.",
 	'settings.suggestion.source': 'Source : {title}',
 	'settings.error.birthLocked':
-		'La date de naissance ne peut plus changer : des entrées de journal y sont rattachées.'
+		'La date de naissance ne peut plus changer : des entrées de journal y sont rattachées.',
+
+	'nav.stats': 'Chiffres',
+	'stats.title': 'Ta vie en chiffres',
+	'stats.lead': 'Ce qui est derrière toi, et ce qui reste si tu atteins ton échéance.',
+	'stats.lived': 'Vécu',
+	'stats.remaining': 'Restant',
+	'stats.days': 'jours',
+	'stats.weeks': 'semaines',
+	'stats.percent': 'du chemin parcouru',
+	'stats.birthdays': 'anniversaires',
+	'stats.summers': 'étés',
+	'stats.weekends': 'week-ends',
+	'stats.summers.note': 'Les étés sont comptés au 21 juin, les week-ends au samedi.',
+	'counters.title': 'Compteurs',
+	'counters.lead':
+		"Ce que tu fais quelques fois par an, converti en nombre de fois qu'il te reste.",
+	'counters.empty': 'Aucun compteur. Ajoute par exemple « Voir mes parents, 6 fois par an ».',
+	'counters.label': 'Quoi',
+	'counters.perYear': 'Fois par an',
+	'counters.endDate': 'Jusqu’au (facultatif)',
+	'counters.remaining': 'fois restantes',
+	'counters.until': "{rate} fois par an, jusqu'au {date}"
 };
