@@ -67,3 +67,30 @@ class GridOut(BaseModel):
     remaining_weeks: int
     bonus_weeks: int
     year_starts: list[date]
+
+
+class CounterIn(BaseModel):
+    label: str = Field(min_length=1, max_length=120)
+    per_year: float = Field(gt=0, le=10_000)
+    end_date: date | None = None
+
+
+class CounterOut(CounterIn):
+    id: int
+    # Occurrences left until the end date or the deadline, whichever comes first.
+    remaining: int
+    until: date
+
+
+class StatsOut(BaseModel):
+    today: date
+    days_lived: int
+    days_remaining: int
+    weeks_lived: int
+    weeks_remaining: int
+    percent_elapsed: float
+    birthdays_remaining: int
+    summers_remaining: int
+    weekends_remaining: int
+    past_deadline: bool
+    counters: list[CounterOut]

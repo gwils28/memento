@@ -10,7 +10,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from memento.auth import require_auth
 from memento.config import Settings, get_settings
-from memento.routers import auth, profile
+from memento.routers import auth, profile, stats
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -32,7 +32,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ok"}
 
     app.include_router(auth.router)
-    for module in (profile,):
+    for module in (profile, stats):
         app.include_router(module.router, dependencies=[Depends(require_auth)])
 
     if settings.static_dir is not None:
