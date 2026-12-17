@@ -92,3 +92,20 @@ class JournalEntry(Base):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+
+
+class Goal(Base):
+    """Something to have done by a date. `closed_on` is set while it is done or dropped."""
+
+    __tablename__ = "goal"
+    __table_args__ = (
+        CheckConstraint("status in ('open', 'done', 'dropped')", name="goal_status"),
+        CheckConstraint("(status = 'open') = (closed_on is null)", name="goal_closed_on"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(String(120))
+    note: Mapped[str | None] = mapped_column(Text)
+    target_date: Mapped[date]
+    status: Mapped[str] = mapped_column(String(8), default="open")
+    closed_on: Mapped[date | None]

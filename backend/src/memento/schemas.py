@@ -74,6 +74,7 @@ class GridOut(BaseModel):
     milestones: list[MilestoneOut]
     journal: list[JournalMark]
     reminder: Reminder
+    goals: list[GoalOut]
 
 
 class CounterIn(BaseModel):
@@ -172,3 +173,24 @@ class Reminder(BaseModel):
     current_week_done: bool
     # Consecutive written weeks up to the current one.
     streak: int
+
+
+GoalStatus = Literal["open", "done", "dropped"]
+
+
+class GoalIn(BaseModel):
+    title: Label
+    note: str | None = Field(default=None, max_length=2000)
+    target_date: date
+    status: GoalStatus = "open"
+
+
+class GoalOut(GoalIn):
+    id: int
+    index: int
+    # Negative once the target date is behind.
+    weeks_left: int
+    days_left: int
+    # Day the goal was marked done or dropped.
+    closed_on: date | None
+    overdue: bool
