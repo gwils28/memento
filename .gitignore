@@ -1,0 +1,23 @@
+# Secrets and local data: never committed
+.env
+.env.*
+!.env.example
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/build/
+frontend/.svelte-kit/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
