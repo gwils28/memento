@@ -6,6 +6,15 @@ A personal "memento mori" web app: your life drawn as a grid of weeks, lived and
 remaining, up to a deadline you choose. One row per year of life, 52 boxes per row.
 
 - **Grid**: weeks lived, the current week, weeks remaining.
+- **Timeline**: life periods colour stretches of weeks, milestones mark a date.
+- **Journal**: a note and a mood per week, an in-app reminder for the current week and
+  a streak of written weeks.
+- **Goals**: placed on a date, with the weeks left and what was achieved or dropped.
+- **Figures**: days, weeks, weekends, summers and birthdays left, and custom counters
+  ("see my parents, 6 times a year").
+- **Quote of the day** from Marcus Aurelius, Seneca and Epictetus, in public-domain
+  translations with their reference.
+- **Poster**: the grid as an A3 or A4 SVG, printable to PDF from the browser.
 - **Deadline**: a target age, an exact date, or a suggestion from the INSEE life
   expectancy table for your age and sex.
 - **Single user, local**: one password, your data stays in a PostgreSQL volume on your
@@ -47,3 +56,8 @@ The deadline suggestion uses *Insee, Espérances de vie, bilan démographique 20
 at each age, by sex, for France in 2022. It is a period life expectancy, not an
 individual forecast. The raw file is versioned with its SHA-256 checksum and the
 packaged table is rebuilt from it in CI.
+
+The quotes come from Wikisource and were checked against the source pages: Marcus
+Aurelius translated by Jules Barthélemy-Saint-Hilaire (1876) and George Long (1862),
+Seneca by Joseph Baillard (1861, Hachette edition of 1914), Epictetus by Jean-Marie
+Guyau (1875) and George Long (1877).

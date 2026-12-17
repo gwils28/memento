@@ -85,3 +85,24 @@ Déviations par rapport à `SPEC.md` et choix faits en cours de route, par tranc
 - **Grille** : seuls les objectifs ouverts sont dessinés (losange ambre).
 - **Taux de tenue** : objectifs tenus sur objectifs clos, calculé dans l'interface.
 - **Date de naissance** : la garde de la tranche 3 couvre aussi les objectifs.
+
+## Tranche 6 : citations et affiche
+
+- **Citations** : 30 passages copiés depuis Wikisource par script et revérifiés sur les
+  pages sources (aucune citation tapée de mémoire). Une citation par jour civil, en
+  rotation.
+- **Sénèque en anglais** : la seule traduction anglaise des Lettres disponible sur
+  Wikisource est celle de Richard M. Gummere (1917-1925), mort en 1969 : domaine public
+  aux États-Unis, mais pas en France avant 2040. Elle n'est pas embarquée. En anglais,
+  la rotation ne contient donc que Marc Aurèle et Épictète (19 passages) ; en français,
+  les trois auteurs (30 passages). *De brevitate vitae* est écarté pour la même raison
+  (traduction Basore de 1932).
+- **Numérotation** : le chapitre LI du Manuel d'Épictète (Guyau) correspond au
+  chapitre L de la traduction de Long, qui fusionne deux chapitres.
+- **Affiche** : SVG généré par le serveur, dimensionné en millimètres (A3 ou A4). Elle
+  montre la grille et les périodes ; journal, jalons et objectifs n'y figurent pas.
+  Le PDF passe par l'impression du navigateur (pas de dépendance de rendu côté
+  serveur) : la page d'impression règle le format de papier et les marges.
+- **Polices de l'affiche** : le SVG téléchargé référence Archivo et IBM Plex Mono sans
+  les embarquer ; ouvert hors de l'application, il utilise les polices de repli si
+  elles ne sont pas installées. L'impression depuis l'application utilise les bonnes.
