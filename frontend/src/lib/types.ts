@@ -40,6 +40,8 @@ export interface Grid {
 	bonus_weeks: number;
 	/** One date per row plus the end of the last row. */
 	year_starts: string[];
+	periods: Period[];
+	milestones: Milestone[];
 }
 
 export interface CounterInput {
@@ -66,4 +68,35 @@ export interface Stats {
 	weekends_remaining: number;
 	past_deadline: boolean;
 	counters: Counter[];
+	next_milestones: Milestone[];
+}
+
+export type PeriodColor = 'moss' | 'leaf' | 'amber' | 'ochre' | 'brick' | 'clay' | 'stone';
+
+export interface PeriodInput {
+	label: string;
+	color: PeriodColor;
+	start_date: string;
+	/** Inclusive last day; null while ongoing. */
+	end_date: string | null;
+}
+
+export interface Period extends PeriodInput {
+	id: number;
+	start_index: number;
+	end_index: number;
+	ongoing: boolean;
+}
+
+export interface MilestoneInput {
+	label: string;
+	date: string;
+	note: string | null;
+}
+
+export interface Milestone extends MilestoneInput {
+	id: number;
+	index: number;
+	weeks_until: number;
+	days_until: number;
 }

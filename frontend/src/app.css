@@ -34,6 +34,15 @@
 	--brick-300: 226 165 140;
 	--brick-700: 138 59 34;
 
+	/* Life periods: the same colours in both themes, all from the charter. */
+	--period-moss: rgb(var(--primary-600));
+	--period-leaf: rgb(var(--primary-300));
+	--period-amber: rgb(var(--secondary-500));
+	--period-ochre: rgb(var(--secondary-700));
+	--period-brick: rgb(var(--brick-700));
+	--period-clay: rgb(var(--brick-300));
+	--period-stone: rgb(var(--neutral-500));
+
 	--font-display: 'Archivo', system-ui, sans-serif;
 	--font-body: 'IBM Plex Sans', system-ui, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -298,4 +307,42 @@ fieldset {
 		transition: none !important;
 		animation: none !important;
 	}
+}
+
+.swatch {
+	display: inline-block;
+	width: 0.85rem;
+	height: 0.85rem;
+	border-radius: 22%;
+	flex: none;
+}
+
+.items {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 1rem;
+	display: grid;
+	gap: 0.6rem;
+}
+.items > li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+.items .what {
+	flex: 1;
+	min-width: 12rem;
+}
+.items .what h3,
+.items .what p {
+	margin: 0;
+}
+.items .what p {
+	font-size: 0.8rem;
+	color: var(--muted);
+}
+.row-actions {
+	display: flex;
+	gap: 0.5rem;
 }
