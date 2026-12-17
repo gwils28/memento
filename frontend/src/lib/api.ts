@@ -1,6 +1,8 @@
 import type {
 	Counter,
 	CounterInput,
+	Goal,
+	GoalInput,
 	Grid,
 	JournalEntry,
 	JournalInput,
@@ -93,5 +95,9 @@ export const api = {
 	journalEntry: (index: number) => orNull(request<JournalEntry>('GET', `/journal/${index}`)),
 	saveJournal: (index: number, body: JournalInput) =>
 		request<JournalEntry>('PUT', `/journal/${index}`, body),
-	deleteJournal: (index: number) => request<void>('DELETE', `/journal/${index}`)
+	deleteJournal: (index: number) => request<void>('DELETE', `/journal/${index}`),
+	goals: () => request<Goal[]>('GET', '/goals'),
+	saveGoal: (body: GoalInput, id: number | null) =>
+		id === null ? request<Goal>('POST', '/goals', body) : request<Goal>('PUT', `/goals/${id}`, body),
+	deleteGoal: (id: number) => request<void>('DELETE', `/goals/${id}`)
 };

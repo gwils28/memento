@@ -145,5 +145,33 @@ export const fr = {
 	'reminder.streak': '{n} semaines renseignées d’affilée',
 	'grid.legend.journal': 'renseignée',
 	'settings.error.birthBeforeEntries':
-		'La date de naissance ne peut pas être postérieure à une période ou un jalon existant.'
+		'La date de naissance ne peut pas être postérieure à une période ou un jalon existant.',
+
+	'nav.goals': 'Objectifs',
+	'goals.title': 'Objectifs',
+	'goals.lead':
+		'Place un objectif sur une date : il apparaît sur la grille, avec le nombre de semaines qui t’en séparent.',
+	'goals.empty': 'Aucun objectif en cours.',
+	'goals.open': 'En cours',
+	'goals.closed': 'Clos',
+	'goals.field.title': 'Objectif',
+	'goals.field.date': 'Date cible',
+	'goals.field.note': 'Note (facultative)',
+	'goals.weeksLeft': 'semaines',
+	'goals.thisWeek': 'cette semaine',
+	'goals.overdue': 'en retard de {n} semaines',
+	'goals.overdue.days': 'en retard de {n} jours',
+	'goals.target': 'Pour le {date}',
+	'goals.markDone': 'Tenu',
+	'goals.markDropped': 'Abandonné',
+	'goals.reopen': 'Rouvrir',
+	'goals.status.open': 'en cours',
+	'goals.status.done': 'tenu',
+	'goals.status.dropped': 'abandonné',
+	'goals.closedOn': 'clos le {date}',
+	'goals.stat.open': 'en cours',
+	'goals.stat.done': 'tenus',
+	'goals.stat.dropped': 'abandonnés',
+	'goals.stat.rate': 'des objectifs clos ont été tenus',
+	'grid.legend.goal': 'objectif'
 };

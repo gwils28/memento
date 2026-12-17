@@ -144,5 +144,33 @@ export const en: Record<keyof typeof fr, string> = {
 	'reminder.streak': '{n} weeks written in a row',
 	'grid.legend.journal': 'written',
 	'settings.error.birthBeforeEntries':
-		'The birth date cannot be later than an existing period or milestone.'
+		'The birth date cannot be later than an existing period or milestone.',
+
+	'nav.goals': 'Goals',
+	'goals.title': 'Goals',
+	'goals.lead':
+		'Put a goal on a date: it shows on the grid, with the number of weeks between you and it.',
+	'goals.empty': 'No open goal.',
+	'goals.open': 'Open',
+	'goals.closed': 'Closed',
+	'goals.field.title': 'Goal',
+	'goals.field.date': 'Target date',
+	'goals.field.note': 'Note (optional)',
+	'goals.weeksLeft': 'weeks',
+	'goals.thisWeek': 'this week',
+	'goals.overdue': '{n} weeks overdue',
+	'goals.overdue.days': '{n} days overdue',
+	'goals.target': 'By {date}',
+	'goals.markDone': 'Done',
+	'goals.markDropped': 'Dropped',
+	'goals.reopen': 'Reopen',
+	'goals.status.open': 'open',
+	'goals.status.done': 'done',
+	'goals.status.dropped': 'dropped',
+	'goals.closedOn': 'closed on {date}',
+	'goals.stat.open': 'open',
+	'goals.stat.done': 'done',
+	'goals.stat.dropped': 'dropped',
+	'goals.stat.rate': 'of closed goals were achieved',
+	'grid.legend.goal': 'goal'
 };

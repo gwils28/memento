@@ -6,6 +6,7 @@
 	import WeekPanel from '#lib/components/WeekPanel.svelte';
 	import {
 		buildDecorations,
+		goalsInWeek,
 		milestonesInWeek,
 		periodColor,
 		periodsInWeek
@@ -24,6 +25,7 @@
 	const current = $derived(grid ? weekInfo(grid.current_index, grid) : null);
 	const decorations = $derived(grid ? buildDecorations(grid) : new Map());
 	const weekPeriods = $derived(grid && selected !== null ? periodsInWeek(grid, selected) : []);
+	const weekGoals = $derived(grid && selected !== null ? goalsInWeek(grid, selected) : []);
 	const weekMilestones = $derived(
 		grid && selected !== null ? milestonesInWeek(grid, selected) : []
 	);
@@ -128,6 +130,21 @@
 					{/each}
 				</ul>
 			{/if}
+			{#if weekGoals.length > 0}
+				<ul class="week-items">
+					{#each weekGoals as goal (goal.id)}
+						<li>
+							<span class="diamond"></span>
+							<span>
+								<a href="/goals">{goal.title}</a>
+								{#if goal.status !== 'open'}
+									<span class="mono when">{t(`goals.status.${goal.status}`)}</span>
+								{/if}
+							</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
 			{#if weekPeriods.length > 0}
 				<ul class="week-items">
 					{#each weekPeriods as period (period.id)}
@@ -174,6 +191,14 @@
 		border-radius: 50%;
 		background: var(--text);
 		flex: none;
+	}
+	.week-items .diamond {
+		width: 0.55rem;
+		height: 0.55rem;
+		transform: rotate(45deg);
+		box-shadow: inset 0 0 0 2px var(--amber-fill);
+		flex: none;
+		align-self: center;
 	}
 	.week-items .when {
 		font-size: 0.75rem;
